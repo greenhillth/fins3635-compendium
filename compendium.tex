@@ -1,0 +1,2985 @@
+%!TEX program = xelatex
+% ===============================
+% Study Compendium — Master LaTeX File
+% ===============================
+\documentclass[11pt,oneside]{book}
+
+% ---------- Encoding & Fonts ----------
+\usepackage{fontspec}% comment out if using pdflatex
+\setmainfont{TeX Gyre Pagella}% pick any font you like
+\usepackage{microtype}
+
+% ---------- Page Layout ----------
+\usepackage[a4paper,margin=22mm,headsep=6mm,footskip=12mm]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+% ---------- Maths & Symbols ----------
+\usepackage{amsmath,amssymb,mathtools}
+\numberwithin{equation}{chapter}
+
+% ---------- Lists & Spacing ----------
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep,topsep=2pt}
+\setlist[enumerate]{noitemsep,topsep=2pt}
+\usepackage{setspace}
+\onehalfspacing
+
+% ---------- Colors & Boxes ----------
+\usepackage[most]{tcolorbox}
+\tcbset{enhanced,breakable,sharp corners,boxsep=4pt,arc=2pt}
+
+% ---------- Floats ----------
+\usepackage{float}% allow [H] placement for figures
+
+% ---------- Hyperlinks & Clever References ----------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true, linkcolor=blue!60!black, citecolor=blue!60!black, urlcolor=blue!60!black,
+  pdftitle={Study Compendium}, pdfauthor={Your Name}
+}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% ---------- Theorem Tools (for lists of Questions/Formulas) ----------
+\usepackage{amsthm}
+\usepackage{thmtools}
+
+% Counters
+\newcounter{question}[chapter]
+\renewcommand{\thequestion}{Q\thechapter.\arabic{question}}
+
+% Question environment
+\declaretheoremstyle[
+  headfont=\bfseries,
+  notefont=\normalfont,
+  bodyfont=\normalfont,
+  spaceabove=6pt,spacebelow=6pt,
+  headpunct={},
+  postheadspace=1em,
+  headformat=\NUMBER\qnoteformat{\NOTE},
+  notebraces={}{}%
+]{qstyle}
+\declaretheorem[name={},style=qstyle,numberlike=question]{qenv}
+
+% Solution box
+\newtcolorbox{solution}[1][]{
+  title={Solution}, colback=green!2, colframe=green!35!black, fonttitle=\bfseries, #1
+}
+
+% Formula environment (collectable in appendix)
+\declaretheoremstyle[
+  headfont=\bfseries,
+  bodyfont=\normalfont,
+  spaceabove=6pt,spacebelow=6pt,
+  headpunct={.}
+]{formulastyle}
+\declaretheorem[name=Formula,style=formulastyle,numberwithin=chapter]{formula}
+\crefname{formula}{Formula}{Formulas}
+\Crefname{formula}{Formula}{Formulas}
+
+% A handy subparts environment for (a)(b)(c)
+\newenvironment{subparts}{\begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=*,itemsep=2pt]}{\end{enumerate}}
+
+% Quick macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\qnoteformat}[1]{%
+  \if\relax\detokenize{#1}\relax
+  \else\enspace\textbf{#1}%
+  \fi
+}
+\renewcommand{\thmtformatoptarg}[1]{\qnoteformat{#1}}
+
+% Optional: a per-chapter “catalogue of questions”
+\usepackage{tocloft}
+\setlength{\cftbeforechapskip}{6pt}
+
+% If you want a separate list of Questions at the front:
+\usepackage{thm-restate}
+\usepackage{etoolbox}
+\makeatletter
+\newcommand{\listofquestions}{\begingroup\def\listtheoremname{Catalogue of Questions}\listoftheorems[ignoreall,show={qenv}]\endgroup}
+\newcommand{\listofformulas}{\begingroup\def\listtheoremname{Formula Index}\listoftheorems[ignoreall,show={formula}]\endgroup}
+\makeatother
+
+% ---------- Document Begins ----------
+\begin{document}
+
+% ----- Frontmatter -----
+\frontmatter
+\thispagestyle{empty}
+\begin{center}
+  {\huge Study Compendium}\\[8pt]
+  {\Large Tutorial Questions and Worked Solutions}\\[18pt]
+  {\large Prepared by: Tom Greenhill}\\[2pt]
+  {\large Date: \today}
+\end{center}
+\vfill
+\begin{center}\small
+This compendium consolidates all practice questions and fully worked solutions from the relevant chapters. Use the table of contents to jump by chapter, the question catalogue to jump by problem, and the appendix to review key formulas.
+\end{center}
+\clearpage
+
+\tableofcontents
+\clearpage
+
+% Optional global list of all questions
+\listofquestions
+\clearpage
+
+% ----- Mainmatter -----
+\mainmatter
+
+% ====== Chapter Template ======
+
+
+% ====== Next Chapters ======
+% Duplicate/modify the block above for each chapter you have PDFs for.
+%========================
+% ===============================
+\chapter{Introduction}
+\label{chap:1}
+
+% -------------------------------
+% Problem 1.1
+\begin{qenv}[Forward contracts]\label{q:1.1}
+What is the difference between a long forward position and a short forward position?
+\end{qenv}
+\begin{solution}
+When a trader enters into a long forward contract, she is agreeing to buy the underlying asset
+for a certain price at a certain time in the future. When a trader enters into a short forward
+contract, she is agreeing to sell the underlying asset for a certain price at a certain time in
+the future.
+\end{solution}
+
+% -------------------------------
+% Problem 1.2
+\begin{qenv}[Trading strategies]\label{q:1.2}
+Explain carefully the difference between hedging, speculation, and arbitrage.
+\end{qenv}
+\begin{solution}
+A trader is hedging when she has an exposure to the price of an asset and takes a position in a
+derivative to offset the exposure. In a speculation the trader has no exposure to offset; she is
+betting on the future movements in the price of the asset. Arbitrage involves taking a position
+in two or more different markets to lock in a profit.
+\end{solution}
+
+% -------------------------------
+% Problem 1.3
+\begin{qenv}[Forwards vs Options]\label{q:1.3}
+What is the difference between entering into a long forward contract when the forward price
+is \$50 and taking a long position in a call option with a strike price of \$50?
+\end{qenv}
+\begin{solution}
+In the first case the trader is obligated to buy the asset for \$50 (the trader does not have a
+choice). In the second case the trader has an option to buy the asset for \$50 (the trader does
+not have to exercise the option).
+\end{solution}
+
+% -------------------------------
+% Problem 1.4
+\begin{qenv}[Option payoffs]\label{q:1.4}
+Explain carefully the difference between selling a call option and buying a put option.
+\end{qenv}
+\begin{solution}
+Selling a call option involves giving someone else the right to buy an asset from you. It gives
+you a payoff of \( \max(0,\,K-S_T) = -\max(0,\,S_T-K) \).
+Buying a put option involves buying an option from someone else. It gives a payoff of
+\( \max(K-S_T,\,0) \).
+
+In both cases the potential payoff is \(K-S_T\). When you write a call option, the payoff is
+negative or zero (because the counterparty chooses whether to exercise). When you buy a put
+option, the payoff is zero or positive (because you choose whether to exercise).
+\end{solution}
+
+% -------------------------------
+% Problem 1.5
+\begin{qenv}[FX Forwards]\label{q:1.5}
+An investor enters into a short forward contract to sell 100,000 British pounds for US dollars
+at an exchange rate of 1.4000 USD / GBP. How much does the investor gain or lose if the
+exchange rate at the end of the contract is (a) 1.3900 and (b) 1.4200?
+\end{qenv}
+\begin{solution}
+(a) The investor is obligated to sell pounds for 1.4000 when they are worth 1.3900.  
+Gain = (1.4000 − 1.3900) × 100,000 = \$1,000.
+
+(b) The investor is obligated to sell pounds for 1.4000 when they are worth 1.4200.  
+Loss = (1.4200 − 1.4000) × 100,000 = \$2,000.
+\end{solution}
+
+% -------------------------------
+% Problem 1.6
+\begin{qenv}[Futures P\&L]\label{q:1.6}
+A trader enters into a short cotton futures contract when the futures price is 50 cents per pound.
+The contract is for 50,000 lb. How much does the trader gain or lose if the cotton price at
+the end of the contract is (a) 48.20 cents per pound; (b) 51.30 cents per pound?
+\end{qenv}
+\begin{solution}
+(a) Sells for 50 ¢/lb something worth 48.20 ¢/lb.  
+Gain = (0.5000 − 0.4820) × 50,000 = \$900.
+
+(b) Sells for 50 ¢/lb something worth 51.30 ¢/lb.  
+Loss = (0.5130 − 0.5000) × 50,000 = \$650.
+\end{solution}
+
+% -------------------------------
+% Problem 1.7
+\begin{qenv}[Short put risk]\label{q:1.7}
+Suppose you write a put contract with a strike price of \$40 and an expiration date in
+three months. The current stock price is \$41 and the contract is on 100 shares. What have
+you committed yourself to? How much could you gain or lose?
+\end{qenv}
+\begin{solution}
+You have sold a put option—agreeing to buy 100 shares for \$40 each if exercised. The option
+is exercised only when the stock price is below \$40.
+
+If exercised at \$30 ⇒ loss \$10 per share = \$1,000.  
+If exercised at \$20 ⇒ loss \$20 per share = \$2,000.  
+Worst case (stock → 0): loss \$4,000.  
+In return, you receive the option premium from the purchaser.
+\end{solution}
+
+% -------------------------------
+% Problem 1.8
+\begin{qenv}[Market structure]\label{q:1.8}
+What is the difference between the over-the-counter market and the exchange-traded market?
+What are the bid and offer quotes of a market maker in the over-the-counter market?
+\end{qenv}
+\begin{solution}
+The OTC market is a telephone- and computer-linked network where participants negotiate
+custom contracts. An exchange-traded market is organized by an exchange where contracts
+are standardized.
+
+When a market maker quotes a bid and offer, the \emph{bid} is the price they will buy at; the
+\emph{offer} is the price they will sell at.
+\end{solution}
+
+% -------------------------------
+% Problem 1.9
+\begin{qenv}[Option leverage]\label{q:1.9}
+You would like to speculate on a rise in the price of a certain stock. The current stock price
+is \$29, and a three-month call with a strike of \$30 costs \$2.90. You have \$5,800 to invest.
+Identify two alternative strategies—one in the stock and one in the option. What are the
+potential gains and losses from each?
+\end{qenv}
+\begin{solution}
+Strategy 1: Buy 200 shares.  
+Strategy 2: Buy 2,000 call options.
+
+If \(S_T=40\):  
+Call gain =\ 2,000 × (40 − 30) − 5,800 = \$14,200; Stock gain =\ 200 × (40 − 29) = \$2,200.  
+If \(S_T=25\):  
+Call loss = \$5,800 (total premium); Stock loss = 200 × (29 − 25) = \$800.  
+Options therefore provide built-in leverage.
+\end{solution}
+
+% -------------------------------
+% Problem 1.10
+\begin{qenv}[Hedging with puts]\label{q:1.10}
+Suppose you own 5,000 shares worth \$25 each. How can put options be used to provide
+insurance against a decline in value over the next four months?
+\end{qenv}
+\begin{solution}
+Buy 50 put option contracts (each on 100 shares) with strike \$25 and four-month maturity.
+If \(S_T<25\), exercise the puts and sell the shares for \$25 each.
+\end{solution}
+
+% -------------------------------
+% Problem 1.11
+\begin{qenv}[Primary vs derivative]\label{q:1.11}
+When first issued, a stock provides funds for a company. Is the same true of an
+exchange-traded stock option? Discuss.
+\end{qenv}
+\begin{solution}
+An exchange-traded stock option provides no funds for the company—it is traded between
+investors. By contrast, a newly issued stock is sold by the company to investors and raises
+capital.
+\end{solution}
+
+% -------------------------------
+% Problem 1.12
+\begin{qenv}[Futures use]\label{q:1.12}
+Explain why a futures contract can be used for either speculation or hedging.
+\end{qenv}
+\begin{solution}
+If an investor already has an exposure to an asset's price, a futures position in the opposite
+direction hedges that risk.  
+If the investor has no such exposure, the futures position is speculative.  
+Long futures → gain when \(S_T\) rises; Short futures → gain when \(S_T\) falls.
+\end{solution}
+% -------------------------------
+% Problem 1.13
+\begin{qenv}[Option payoff — Long call]\label{q:1.13}
+Suppose that a March call option to buy a share for \$50 costs \$2.50 and is held until March.
+Under what circumstances will the holder of the option make a profit? Under what
+circumstances will the option be exercised? Draw a diagram showing how the profit on a
+long position in the option depends on the stock price at the maturity of the option.
+\end{qenv}
+\begin{solution}
+The holder of the option will gain if the price of the stock is above \$52.50 in March. (This
+ignores the time value of money.) The option will be exercised if the price of the stock is
+above \$50.00 in March. The profit as a function of the stock price is shown in Figure~\ref{fig:1.1}.
+\end{solution}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=.65\textwidth]{img/q1-13.png}
+    \caption{Profit from long position in Problem 1.13}
+    \label{fig:1.1}
+\end{figure}
+
+% -------------------------------
+% Problem 1.14
+\begin{qenv}[Option payoff — Short put]\label{q:1.14}
+Suppose that a June put option to sell a share for \$60 costs \$4 and is held until June. Under
+what circumstances will the seller of the option (i.e., the party with a short position) make a
+profit? Under what circumstances will the option be exercised? Draw a diagram showing
+how the profit from a short position in the option depends on the stock price at the maturity
+of the option.
+\end{qenv}
+\begin{solution}
+The seller of the option will lose money if the price of the stock is below \$56.00 in June.
+(This ignores the time value of money.) The option will be exercised if the price of the stock
+is below \$60.00 in June. The profit as a function of the stock price is shown in Figure~\ref{fig:1.1}.
+\end{solution}
+
+% ===============================
+\chapter{Mechanics of Futures Markets}
+\label{chap:2}
+
+% -------------------------------
+% Problem 2.1
+\begin{qenv}[Market stats]\label{q:2.1}
+Distinguish between the terms open interest and trading volume.
+\end{qenv}
+\begin{solution}
+The open interest of a futures contract at a particular time is the total number of long positions outstanding. (Equivalently, it is the total number of short positions outstanding.) The trading volume during a certain period of time is the number of contracts traded during this period.
+
+\begin{formula}[Open interest vs volume]\label{f:open-interest}
+\textit{Open interest} = outstanding contracts; \quad \textit{Volume} = contracts traded during the period.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.2
+\begin{qenv}[Participant types]\label{q:2.2}
+What is the difference between a local and a futures commission merchant?
+\end{qenv}
+\begin{solution}
+A futures commission merchant trades on behalf of a client and charges a commission. A local trades on his or her own behalf.
+\end{solution}
+
+% -------------------------------
+% Problem 2.3
+\begin{qenv}[Margins]\label{q:2.3}
+Suppose that you enter into a short futures contract to sell July silver for \$17.20 per ounce. The size of the contract is 5{,}000 ounces. The initial margin is \$4{,}000, and the maintenance margin is \$3{,}000. What change in the futures price will lead to a margin call? What happens if you do not meet the margin call?
+\end{qenv}
+\begin{solution}
+There will be a margin call when \$1{,}000 has been lost from the margin account. This will occur when the price of silver increases by \$1{,}000/5{,}000 $= \$0.20$. The price of silver must therefore rise to \$17.40 per ounce for there to be a margin call. If the margin call is not met, your broker closes out your position.
+
+\begin{formula}[Margin call trigger]\label{f:margin-call}
+\[
+  \Delta P_{\text{call}}
+  = \frac{M_{\text{initial}} - M_{\text{maintenance}}}{Q}
+  = \frac{M_0 - M_m}{Q}.
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.4
+\begin{qenv}[Daily settlement]\label{q:2.4}
+Suppose that in September 2012 a company takes a long position in a contract on May 2013 crude oil futures. It closes out its position in March 2013. The futures price (per barrel) is \$68.30 when it enters into the contract, \$70.50 when it closes out its position, and \$69.10 at the end of December 2012. One contract is for the delivery of 1{,}000 barrels. What is the company’s total profit? When is it realized? How is it taxed if it is (a) a hedger and (b) a speculator? Assume that the company has a December 31 year-end.
+\end{qenv}
+\begin{solution}
+The total profit is $(70.50 - 68.30)\times 1{,}000 = \$2{,}200$. Of this, $(69.10 - 68.30)\times 1{,}000 = \$800$ is realized on a day-by-day basis between September 2012 and December 31, 2012. A further $(70.50 - 69.10)\times 1{,}000 = \$1{,}400$ is realized on a day-by-day basis between January 1, 2013, and March 2013. A hedger would be taxed on the whole profit of \$2{,}200 in 2013. A speculator would be taxed on \$800 in 2012 and \$1{,}400 in 2013.
+
+\begin{formula}[Futures profit (per contract)]\label{f:futures-profit}
+\[
+  \Pi = (F_{\text{close}} - F_{\text{open}})\,Q
+  \quad\text{(realized via daily settlement).}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.5
+\begin{qenv}[Order types]\label{q:2.5}
+What does a stop order to sell at \$2 mean? When might it be used? What does a limit order to sell at \$2 mean? When might it be used?
+\end{qenv}
+\begin{solution}
+A stop order to sell at \$2 is an order to sell at the best available price once a price of \$2 or less is reached. It could be used to limit the losses from an existing long position. A limit order to sell at \$2 is an order to sell at a price of \$2 or more. It could be used to instruct a broker that a short position should be taken, providing it can be done at a price more favorable than \$2.
+\end{solution}
+
+% -------------------------------
+% Problem 2.6
+\begin{qenv}[Clearing vs broker margins]\label{q:2.6}
+What is the difference between the operation of the margin accounts administered by a clearing house and those administered by a broker?
+\end{qenv}
+\begin{solution}
+The margin account administered by the clearing house is marked to market daily, and the clearing house member is required to bring the account back up to the prescribed level daily. The margin account administered by the broker is also marked to market daily. However, the account does not have to be brought up to the initial margin level on a daily basis. It has to be brought up to the initial margin level when the balance in the account falls below the maintenance margin level. The maintenance margin is usually about 75\% of the initial margin.
+
+\begin{formula}[Maintenance as a fraction of initial]\label{f:maint-frac}
+\[
+  M_m \approx \alpha\, M_0,
+  \quad \text{typically } \alpha \approx 0.75.
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.7
+\begin{qenv}[FX quoting]\label{q:2.7}
+What differences exist in the way prices are quoted in the foreign exchange futures market, the foreign exchange spot market, and the foreign exchange forward market?
+\end{qenv}
+\begin{solution}
+In futures markets, prices are quoted as the number of US dollars per unit of foreign currency. Spot and forward rates are quoted in this way for the British pound, euro, Australian dollar, and New Zealand dollar. For other major currencies, spot and forward rates are quoted as the number of units of foreign currency per US dollar.
+\end{solution}
+
+% -------------------------------
+% Problem 2.8
+\begin{qenv}[Delivery options]\label{q:2.8}
+The party with a short position in a futures contract sometimes has options as to the precise asset that will be delivered, where delivery will take place, when delivery will take place, and so on. Do these options increase or decrease the futures price? Explain your reasoning.
+\end{qenv}
+\begin{solution}
+These options make the contract less attractive to the party with the long position and more attractive to the party with the short position. They therefore tend to reduce the futures price.
+\end{solution}
+
+% -------------------------------
+% Problem 2.9
+\begin{qenv}[Contract design]\label{q:2.9}
+What are the most important aspects of the design of a new futures contract?
+\end{qenv}
+\begin{solution}
+The most important aspects of the design of a new futures contract are the specification of the underlying asset, the size of the contract, the delivery arrangements, and the delivery months.
+\end{solution}
+
+% -------------------------------
+% Problem 2.10
+\begin{qenv}[Margins]\label{q:2.10}
+Explain how margins protect investors against the possibility of default.
+\end{qenv}
+\begin{solution}
+A margin is a sum of money deposited by an investor with his or her broker. It acts as a guarantee that the investor can cover any losses on the futures contract. The balance in the margin account is adjusted daily to reflect gains and losses on the futures contract. If losses are above a certain level, the investor is required to deposit a further margin. This system makes it unlikely that the investor will default. A similar system of margins makes it unlikely that the investor’s broker will default on the contract it has with the clearing house member and unlikely that the clearing house member will default with the clearing house.
+
+\begin{formula}[Mark-to-market margining]\label{f:mtm}
+\[
+  \text{Daily P\&L} = (F_t - F_{t-1})\,Q
+  \quad\Rightarrow\quad \text{Margin balance updated each day.}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.11
+\begin{qenv}[Margins]\label{q:2.11}
+A trader buys two July futures contracts on frozen orange juice. Each contract is for the delivery of 15,000 pounds. The current futures price is 160 cents per pound, the initial margin is \$6,000 per contract, and the maintenance margin is \$4,500 per contract. What price change would lead to a margin call? Under what circumstances could \$2,000 be withdrawn from the margin account?
+\end{qenv}
+\begin{solution}
+There is a margin call if more than \$1,500 is lost on one contract. This happens if the futures price of frozen orange juice falls by more than 10 cents to below 150 cents per pound. \$2,000 can be withdrawn from the margin account if there is a gain on one contract of \$1,000. This will happen if the futures price rises by 6.67 cents to 166.67 cents per pound.
+
+\begin{formula}[Margin call trigger]\label{f:margin-call-again}
+\[
+  \Delta P_{\text{call}} = \frac{M_0 - M_m}{Q}
+  = \frac{6000 - 4500}{15000}
+  = 0.10\ \text{(dollars)}
+  = 10\ \text{cents per lb (per contract).}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.12
+\begin{qenv}[Delivery-period arbitrage]\label{q:2.12}
+Show that, if the futures price of a commodity is greater than the spot price during the delivery period, then there is an arbitrage opportunity. Does an arbitrage opportunity exist if the futures price is less than the spot price? Explain your answer.
+\end{qenv}
+\begin{solution}
+If the futures price is greater than the spot price during the delivery period, an arbitrageur buys the asset, shorts a futures contract, and makes delivery for an immediate profit. If the futures price is less than the spot price during the delivery period, there is no similar perfect arbitrage strategy. An arbitrageur can take a long futures position but cannot force immediate delivery of the asset. The decision on when delivery will be made is made by the party with the short position. Nevertheless companies interested in acquiring the asset may find it attractive to enter into a long futures contract and wait for delivery to be made.
+
+\begin{formula}[Delivery-period cash-and-carry]\label{f:delivery-arb}
+\[
+  \text{Arb profit during delivery} = (F - S)\,Q
+  \quad\text{(enter short futures, buy spot, deliver).}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.13
+\begin{qenv}[Order types]\label{q:2.13}
+Explain the difference between a market-if-touched order and a stop order.
+\end{qenv}
+\begin{solution}
+A market-if-touched order is executed at the best available price after a trade occurs at a specified price or at a price more favorable than the specified price. A stop order is executed at the best available price after there is a bid or offer at the specified price or at a price less favorable than the specified price.
+\end{solution}
+
+% -------------------------------
+% Problem 2.14
+\begin{qenv}[Order types]\label{q:2.14}
+Explain what a stop-limit order to sell at 20.30 with a limit of 20.10 means.
+\end{qenv}
+\begin{solution}
+A stop-limit order to sell at 20.30 with a limit of 20.10 means that as soon as there is a bid at 20.30 the contract should be sold providing this can be done at 20.10 or a higher price.
+\end{solution}
+
+% -------------------------------
+% Problem 2.15
+\begin{qenv}[Clearing margin flows]\label{q:2.15}
+At the end of one day a clearing house member is long 100 contracts, and the settlement price is \$50,000 per contract. The original margin is \$2,000 per contract. On the following day the member becomes responsible for clearing an additional 20 long contracts, entered into at a price of \$51,000 per contract. The settlement price at the end of this day is \$50,200. How much does the member have to add to its margin account with the exchange clearing house?
+\end{qenv}
+\begin{solution}
+The clearing house member is required to provide $20 \times \$2,000 = \$40,000$ as initial margin for the new contracts. There is a gain of $(50{,}200 - 50{,}000) \times 100 = \$20{,}000$ on the existing contracts. There is also a loss of $(51{,}000 - 50{,}200) \times 20 = \$16{,}000$ on the new contracts. The member must therefore add
+\[
+40{,}000 - 20{,}000 + 16{,}000 = \$36{,}000
+\]
+to the margin account.
+
+\begin{formula}[Net margin top-up]\label{f:margin-topup}
+\[
+  \text{Add} = (\text{new contracts}) \times M_0
+  - \text{P\&L(existing)} + \text{Loss(new)}.
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.16
+\begin{qenv}[FX forwards]\label{q:2.16}
+On July 1, 2012, a Japanese company enters into a forward contract to buy \$1 million with yen on January 1, 2013. On September 1, 2012, it enters into a forward contract to sell \$1 million on January 1, 2013. Describe the profit or loss the company will make in dollars as a function of the forward exchange rates on July 1, 2012 and September 1, 2012.
+\end{qenv}
+\begin{solution}
+Suppose $F_1$ and $F_2$ are the forward exchange rates for the contracts entered into July 1, 2012 and September 1, 2012, and $S$ is the spot rate on January 1, 2013. (All exchange rates are measured as yen per dollar). The payoff from the first contract is $(S - F_1)$ million yen and the payoff from the second contract is $(F_2 - S)$ million yen. The total payoff is therefore $(F_2 - F_1)$ million yen.
+
+\begin{formula}[Forward spread payoff]\label{f:forward-spread}
+\[
+  \text{Long buy-forward, short sell-forward (same maturity): }\;
+  \Pi_{\text{JPY}} = (F_2 - F_1) \times \text{Notional}.
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.17
+\begin{qenv}[FX quoting]\label{q:2.17}
+The forward price on the Swiss franc for delivery in 45 days is quoted as 1.1000. The futures price for a contract that will be delivered in 45 days is 0.9000. Explain these two quotes. Which is more favorable for an investor wanting to sell Swiss francs?
+\end{qenv}
+\begin{solution}
+The 1.1000 forward quote is the number of Swiss francs per dollar. The 0.9000 futures quote is the number of dollars per Swiss franc. When quoted in the same way as the futures price the forward price is $1/1.1000 = 0.9091$. The Swiss franc is therefore more valuable in the forward market than in the futures market. The forward market is therefore more attractive for an investor wanting to sell Swiss francs.
+
+\begin{formula}[FX quote inversion]\label{f:fx-invert}
+\[
+  \text{If quote is FX/USD, then USD/FX}
+  = \frac{1}{\text{FX/USD}}.
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.18
+\begin{qenv}[Trading mechanics]\label{q:2.18}
+Suppose you call your broker and issue instructions to sell one July hogs contract. Describe what happens.
+\end{qenv}
+\begin{solution}
+Live hog futures are traded on the Chicago Mercantile Exchange. The broker will request some initial margin. The order will be relayed by telephone to your broker’s trading desk on the floor of the exchange (or to the trading desk of another broker). It will then be sent by messenger to a commission broker who will execute the trade according to your instructions. Confirmation of the trade eventually reaches you. If there are adverse movements in the futures price your broker may contact you to request additional margin.
+\end{solution}
+
+% -------------------------------
+% Problem 2.19
+\begin{qenv}[Speculation \& public interest]\label{q:2.19}
+“Speculation in futures markets is pure gambling. It is not in the public interest to allow speculators to trade on a futures exchange.” Discuss this viewpoint.
+\end{qenv}
+\begin{solution}
+Speculators are important market participants because they add liquidity to the market. However, contracts must be useful for hedging as well as speculation. This is because regulators generally only approve contracts when they are likely to be of interest to hedgers as well as speculators.
+\end{solution}
+
+% -------------------------------
+% Problem 2.20
+\begin{qenv}[Open interest]\label{q:2.20}
+Live cattle futures trade with June, August, October, December, February, and April maturities. Why do you think that the open interest for the June contract is less than that for the August contract in Table 2.2?
+\end{qenv}
+\begin{solution}
+Normally, the shorter the maturity of a contract is, the higher the open interest. However, traders tend to close out their positions in the month immediately before the maturity month. This means that the open interest for the closest maturity month can be less than that for the next closest maturity month.
+\end{solution}
+
+% -------------------------------
+% Problem 2.21
+\begin{qenv}[Contract design]\label{q:2.21}
+What do you think would happen if an exchange started trading a contract in which the quality of the underlying asset was incompletely specified?
+\end{qenv}
+\begin{solution}
+The contract would not be a success. Parties with short positions would hold their contracts until delivery and then deliver the cheapest form of the asset. This might well be viewed by the party with the long position as garbage! Once news of the quality problem became widely known no one would be prepared to buy the contract. This shows that futures contracts are feasible only when there are rigorous standards within an industry for defining the quality of the asset. Many futures contracts have in practice failed because of the problem of defining quality.
+\end{solution}
+
+% -------------------------------
+% Problem 2.22
+\begin{qenv}[Open interest]\label{q:2.22}
+“When a futures contract is traded on the floor of the exchange, it may be the case that the open interest increases by one, stays the same, or decreases by one.” Explain this statement.
+\end{qenv}
+\begin{solution}
+If both sides of the transaction are entering into a new contract, the open interest increases by one. If both sides of the transaction are closing out existing positions, the open interest decreases by one. If one party is entering into a new contract while the other party is closing out an existing position, the open interest stays the same.
+
+\begin{formula}[Change in open interest]\label{f:delta-oi}
+\[
+  \Delta \mathrm{OI}
+  = \text{new longs} - \text{closed longs}
+  = \text{new shorts} - \text{closed shorts}.
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.23
+\begin{qenv}[Daily settlement \& tax]\label{q:2.23}
+Suppose that on October 24, 2012, a company sells one April 2013 live-cattle futures contracts. It closes out its position on January 21, 2013. The futures price (per pound) is 91.20 cents when it enters into the contract, 88.30 cents when it closes out its position, and 88.80 cents at the end of December 2012. One contract is for the delivery of 40,000 pounds of cattle. What is the total profit? How is it taxed if the company is (a) a hedger and (b) a speculator? Assume that the company has a December 31 year end.
+\end{qenv}
+\begin{solution}
+The total profit is
+\[
+40{,}000 \times (0.9120 - 0.8830) \;=\; \$1{,}160.
+\]
+If the company is a hedger this is all taxed in 2013. If it is a speculator
+\[
+40{,}000 \times (0.9120 - 0.8880) \;=\; \$960
+\]
+is taxed in 2012 and
+\[
+40{,}000 \times (0.8880 - 0.8830) \;=\; \$200
+\]
+is taxed in 2013.
+
+\begin{formula}[Partition of futures P\&L by period]\label{f:pnlsplit}
+\[
+\begin{aligned}[t]
+  \Pi_{\text{total}} &= (F_{\text{close}} - F_{\text{open}})Q,\\
+  \Pi_{Y_1} &= (F_{Y_1\text{ end}} - F_{\text{open}})Q,\\
+  \Pi_{Y_2} &= \Pi_{\text{total}} - \Pi_{Y_1}.
+\end{aligned}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.24
+\begin{qenv}[Hedging — quantity]\label{q:2.24}
+A cattle farmer expects to have 120,000 pounds of live cattle to sell in three months. The live-cattle futures contract traded by the CME Group is for the delivery of 40,000 pounds of cattle. How can the farmer use the contract for hedging? From the farmer’s viewpoint, what are the pros and cons of hedging?
+\end{qenv}
+\begin{solution}
+The farmer can short 3 contracts that have 3 months to maturity. If the price of cattle falls, the gain on the futures contract will offset the loss on the sale of the cattle. If the price of cattle rises, the gain on the sale of the cattle will be offset by the loss on the futures contract. Using futures contracts to hedge has the advantage that it can at no cost reduce risk to almost zero. Its disadvantage is that the farmer no longer gains from favorable movements in cattle prices.
+
+\begin{formula}[Contract count for hedge]\label{f:hedge-count}
+\[
+  N^* = \frac{\text{Exposure quantity}}{\text{Contract size}}
+  \quad\Rightarrow\quad
+  N^* = \frac{120{,}000}{40{,}000} = 3.
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.25
+\begin{qenv}[Hedging — production schedule]\label{q:2.25}
+It is July 2011. A mining company has just discovered a small deposit of gold. It will take six months to construct the mine. The gold will then be extracted on a more or less continuous basis for one year. Futures contracts on gold are available with delivery months every two months from August 2011 to December 2012. Each contract is for the delivery of 100 ounces. Discuss how the mining company might use futures markets for hedging.
+\end{qenv}
+\begin{solution}
+The mining company can estimate its production on a month by month basis. It can then short futures contracts to lock in the price received for the gold. For example, if a total of 3,000 ounces are expected to be produced in September 2011 and October 2011, the price received for this production can be hedged by shorting 30 October 2011 contracts.
+\end{solution}
+
+% -------------------------------
+% Further Questions
+% Problem 2.26
+\begin{qenv}[Forwards vs futures — timing]\label{q:2.26}
+Trader A enters into futures contracts to buy 1 million euros for 1.4 million dollars in three months. Trader B enters in a forward contract to do the same thing. The exchange (dollars per euro) declines sharply during the first two months and then increases for the third month to close at 1.4300. Ignoring daily settlement, what is the total profit of each trader? When the impact of daily settlement is taken into account, which trader does better?
+\end{qenv}
+\begin{solution}
+The total profit of each trader in dollars is $0.03 \times 1{,}000{,}000 = 30{,}000$. Trader B’s profit is realized at the end of the three months. Trader A’s profit is realized day-by-day during the three months. Substantial losses are made during the first two months and profits are made during the final month. It is likely that Trader B has done better because Trader A had to finance its losses during the first two months.
+
+\begin{formula}[Forward vs futures payoff]\label{f:fwd-vs-fut}
+\[
+\begin{aligned}[t]
+  \Pi_{\text{forward}} &= (S_T - K)N,\\
+  \Pi_{\text{futures}} &= \sum_t (F_t - F_{t-1})\,N
+  \quad\text{(timing via daily settlement).}
+\end{aligned}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.27
+\begin{qenv}[Open interest]\label{q:2.27}
+Explain what is meant by open interest. Why does the open interest usually decline during the month preceding the delivery month? On a particular day, there were 2,000 trades in a particular futures contract. This means that there were 2000 buyers (going long) and 2000 sellers (going short). Of the 2,000 buyers, 1,400 were closing out positions and 600 were entering into new positions. Of the 2,000 sellers, 1,200 were closing out positions and 800 were entering into new positions. What is the impact of the day's trading on open interest?
+\end{qenv}
+\begin{solution}
+Open interest is the number of contract outstanding. Many traders close out their positions just before the delivery month is reached. This is why the open interest declines during the month preceding the delivery month. The open interest went down by 600. We can see this in two ways. First, 1,400 shorts closed out and there were 800 new shorts. Second, 1,200 longs closed out and there were 600 new longs.
+
+\begin{formula}[Open interest day change]\label{f:oi-day}
+\[
+  \Delta \mathrm{OI}
+  = \text{new longs} - \text{closed longs}
+  = 600 - 1{,}200 = -600.
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.28
+\begin{qenv}[Daily settlement \& tax]\label{q:2.28}
+One orange juice future contract is on 15,000 pounds of frozen concentrate. Suppose that in September 2011 a company sells a March 2013 orange juice futures contract for 120 cents per pound. In December 2011 the futures price is 140 cents. In December 2012 the futures price is 110 cents. In February 2013 it is closed out at 125 cents. The company has a December year end. What is the company's profit or loss on the contract? How is it realized? What is the accounting and tax treatment of the transaction if the company is classified as a) a hedger and b) a speculator?
+\end{qenv}
+\begin{solution}
+The price goes up during the time the company holds the contract from 120 to 125 cents per pound. Overall the company therefore takes a loss of $15{,}000\times 0.05 = \$750$. If the company is classified as a hedger this loss is realized in 2013, If it is classified as a speculator it realizes a loss of $15{,}000\times 0.20 = \$3{,}000$ in 2011, a gain of $15{,}000\times 0.30 = \$4{,}500$ in 2012, and a loss of $15{,}000\times 0.15 = \$2{,}250$ in 2013.
+
+\begin{formula}[Year-by-year MTM]\label{f:mtm-yr}
+\[
+\begin{aligned}[t]
+  \Pi_{Y_i} &= (F_{Y_i\text{ end}} - F_{Y_i\text{ start}})\,Q,\\
+  \Pi_{\text{total}} &= \sum_i \Pi_{Y_i}.
+\end{aligned}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.29
+\begin{qenv}[Margins]\label{q:2.29}
+A company enters into a short futures contract to sell 5,000 bushels of wheat for 450 cents per bushel. The initial margin is \$3,000 and the maintenance margin is \$2,000. What price change would lead to a margin call? Under what circumstances could \$1,500 be withdrawn from the margin account?
+\end{qenv}
+\begin{solution}
+There is a margin call if \$1{,}000 is lost on the contract. This will happen if the price of wheat futures rises by 20 cents from 450 cents to 470 cents per bushel. \$1{,}500 can be withdrawn if the futures price falls by 30 cents to 420 cents per bushel.
+
+\begin{formula}[Margin thresholds]\label{f:margin-thresh}
+\[
+\begin{aligned}[t]
+  \Delta P_{\text{call}} &= \frac{M_0 - M_m}{Q},\\
+  \Delta P_{\text{cash-out}} &= \frac{\text{withdrawal amount}}{Q}.
+\end{aligned}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.30
+\begin{qenv}[Calendar spread arbitrage]\label{q:2.30}
+Suppose that there are no storage costs for crude oil and the interest rate for borrowing or lending is 5\% per annum. How could you make money on May 26, 2010 by trading July 2010 and December 2010 contracts on crude oil? Use Table 2.2.
+\end{qenv}
+\begin{solution}
+The July 2010 settlement price for oil is \$71.51 per barrel. The December 2010 settlement price for oil is \$75.23 per barrel. You could go long one July 2010 oil contract and short one December 2010 contract. In July 2010 you take delivery of the oil borrowing \$71.51 per barrel at 5\% to meet cash outflows. The interest accumulated in five months is about $71.51\times 0.05\times \frac{5}{12}$ or \$1.49. In December the oil is sold for \$75.23 per barrel which is more than the amount that has to be repaid on the loan. The strategy therefore leads to a profit. Note that this profit is independent of the actual price of oil in June 2010 or December 2010. It will be slightly affected by the daily settlement procedures.
+
+\begin{formula}[Cash-and-carry across maturities]\label{f:cash-carry}
+\[
+  \text{Profit} \approx F_{\text{Dec}}
+  - \Big(S_{\text{Jul}} + r\,S_{\text{Jul}}\tfrac{5}{12}\Big)
+  \quad\text{(ignoring storage/conv.).}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.31
+\begin{qenv}[Option–forward equivalence]\label{q:2.31}
+What position is equivalent to a long forward contract to buy an asset at $K$ on a certain date and a put option to sell it for $K$ on that date?
+\end{qenv}
+\begin{solution}
+The long forward contract provides a payoff of $S_T - K$ where $S_T$ is the asset price on the date and $K$ is the delivery price. The put option provides a payoff of $\max (K - S_T, 0)$. If $S_T > K$ the sum of the two payoffs is $S_T - K$. If $S_T < K$ the sum of the two payoffs is $0$. The combined payoff is therefore $\max (S_T - K, 0)$. This is the payoff from a call option. The equivalent position is therefore a call option.
+
+\begin{formula}[Synthetic call]\label{f:synthetic-call}
+\[
+  \text{Call} \equiv \text{Forward}_{\text{long}} + \text{Put}_{\text{long}}
+  \quad\Rightarrow\quad \max(S_T - K, 0).
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 2.32 (Excel file)
+\begin{qenv}[Margins — risk level]\label{q:2.32}
+The author’s Web page (www.rotman.utoronto.ca/\textasciitilde hull/data) contains daily closing prices for the crude oil futures contract and gold futures contract. (Both contracts are traded on NYMEX.) You are required to download the data and answer the following:
+
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item How high do the maintenance margin levels for oil and gold have to be set so that there is a 1\% chance that an investor with a balance slightly above the maintenance margin level on a particular day has a negative balance two days later? How high do they have to be for a 0.1\% chance? Assume daily price changes are normally distributed with mean zero. Explain why the exchange might be interested in this calculation
+\item Imagine an investor who starts with a long position in the oil contract at the beginning of the period covered by the data and keeps the contract for the whole of the period of time covered by the data. Margin balances in excess of the initial margin are withdrawn. Use the maintenance margin you calculated in part (a) for a 1\% risk level and assume that the maintenance margin is 75\% of the initial margin. Calculate the number of margin calls and the number of times the investor has a negative margin balance and therefore an incentive to walk away. Assume that all margin calls are met in your calculations. Repeat the calculations for an investor who starts with a short position in the gold contract.
+\end{enumerate}
+Note that the data for this problem in the 8th edition is different from that in the 7th edition.
+\end{qenv}
+\begin{solution}
+(a) For gold, the standard deviation of daily changes is \$15.184 per ounce or \$1{,}518.4 per contract. For a 1\% risk this means that the maintenance margin per contract should be set at $2.3263 \times 2 \times 15.184 \approx \$4{,}996$ when rounded. For a 0.1\% risk the maintenance margin per contract should be set at $3.0902 \times 2 \times 15.184 \approx \$6{,}636$ when rounded. For crude oil, the standard deviation of daily changes is \$1.5777 per barrel or \$1{,}577.7 per contract. For a 1\% risk, this means that the maintenance margin should be set at $2.3263 \times 2 \times 1.5777 \approx \$5{,}191$ when rounded. For a 0.1\% chance the maintenance margin should be set at $3.0902 \times 2 \times 1.5777 \approx \$6{,}895$ when rounded. The exchange might be interested in these calculations because they indicate the chance of a trader who is just above the maintenance margin level at the beginning of the period having a negative margin level before funds have to be submitted to the broker.
+
+(b) For a 1\% risk the initial margin is set at \$6{,}921 for on crude oil. (This is the maintenance margin of \$5{,}191 divided by 0.75.) As the spreadsheet shows, for a long investor in oil there are 157 margin calls and 9 times (out of 1039 days) where the investor is tempted to walk away. For a 1\% risk the initial margin is set at \$6{,}661 for gold. (This is \$4{,}996 divided by 0.75.) As the spreadsheet shows, for a short investor in gold there are 81 margin calls and 4 times (out of 459 days) when the investor is tempted to walk away. When the 0.1\% risk level is used there is 1 time when the oil investor might walk away and 2 times when the gold investor might do so.
+
+\begin{formula}[Tail risk maintenance margin]\label{f:tail-maint}
+\[
+  M_m \approx z_{\alpha}\,\sigma_{\Delta P}\,Q_{\text{contract}},
+  \quad \text{with } z_{1\%} = 2.3263,\; z_{0.1\%} = 3.0902.
+\]
+\end{formula}
+\end{solution}
+
+% ===============================
+% Chapter 3 — Hedging Strategies Using Futures
+% ===============================
+\chapter{Hedging Strategies Using Futures}
+\label{chap:3}
+% -------------------------------
+% Problem 3.1
+\begin{qenv}[Hedge type]\label{q:3.1}
+Under what circumstances are (a) a short hedge and (b) a long hedge appropriate?
+\end{qenv}
+\begin{solution}
+A short hedge is appropriate when a company owns an asset and expects to sell that asset in the future.  
+A long hedge is appropriate when a company knows it will have to purchase an asset in the future or to offset an existing short position.
+\end{solution}
+
+% -------------------------------
+% Problem 3.2
+\begin{qenv}[Basis risk]\label{q:3.2}
+Explain what is meant by basis risk when futures contracts are used for hedging.
+\end{qenv}
+\begin{solution}
+Basis risk arises from uncertainty about the difference between the spot price and the futures price at the expiration of the hedge.
+
+\begin{formula}[Basis definition]\label{f:basis}
+\[
+  b_t = S_t - F_t
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 3.3
+\begin{qenv}[Hedge performance]\label{q:3.3}
+Explain what is meant by a perfect hedge. Does a perfect hedge always lead to a better outcome than an imperfect hedge?
+\end{qenv}
+\begin{solution}
+A perfect hedge completely eliminates the hedger’s risk, but does not necessarily lead to a better outcome than an imperfect hedge.  
+It provides certainty, not necessarily higher profits — favourable price movements are also neutralised.
+\end{solution}
+
+% -------------------------------
+% Problem 3.4
+\begin{qenv}[Minimum variance hedge]\label{q:3.4}
+Under what circumstances does a minimum-variance hedge portfolio lead to no hedging at all?
+\end{qenv}
+\begin{solution}
+When the correlation between changes in the futures price and the changes in the spot price is zero, the optimal hedge ratio is zero and no hedge is taken.
+
+\begin{formula}[Optimal hedge ratio]\label{f:opt-hedge}
+\[
+  h^* = \rho_{SF}\,\frac{\sigma_S}{\sigma_F}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 3.5
+\begin{qenv}[Corporate hedging policy]\label{q:3.5}
+Give three reasons why a company’s treasurer might not hedge the company’s exposure to a particular risk.
+\end{qenv}
+\begin{solution}
+(a) Competitors are not hedging, so the company may not wish to hedge either.  
+(b) Shareholders may already be diversified against the risk.  
+(c) Losses on the hedge could be difficult to justify internally even if offset by gains elsewhere.
+\end{solution}
+
+% -------------------------------
+% Problem 3.6
+\begin{qenv}[Optimal hedge ratio]\label{q:3.6}
+Suppose that the standard deviation of quarterly changes in the price of a commodity is \$0.65, the standard deviation of quarterly changes in the futures price on the commodity is \$0.81, and the correlation between the two is 0.8.  
+What is the optimal hedge ratio for a three-month contract? What does it mean?
+\end{qenv}
+\begin{solution}
+\[
+h^* = 0.8 \times \frac{0.65}{0.81} = 0.642
+\]
+The futures position should be 64.2 % of the size of the exposure over the three-month period.
+
+\begin{formula}[Optimal hedge ratio (reused)]\label{f:opt-hedge-reuse}
+\[
+  h^* = \rho_{SF}\frac{\sigma_S}{\sigma_F}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 3.7
+\begin{qenv}[Beta hedge]\label{q:3.7}
+A company has a \$20 million portfolio with a beta of 1.2.  
+It wishes to use futures on the S\&P 500 (index = 1080; contract = \$250 × index) to hedge its risk.  
+What is the hedge that minimises risk, and what should the company do to reduce its beta to 0.6?
+\end{qenv}
+\begin{solution}
+\[
+N^* = \frac{\beta_P V_P}{F_0 \times \$250} = \frac{1.2\times20{,}000{,}000}{1080\times250} \approx 88.9
+\]
+Rounding, 89 contracts should be shorted.  
+To reduce the beta to 0.6, short half as many (44 contracts).
+
+\begin{formula}[Beta hedge contracts]\label{f:beta-hedge}
+\[
+  N^* = \frac{(\beta_P - \beta_T)V_P}{F_0 \times \text{multiplier}}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 3.8
+\begin{qenv}[Contract selection]\label{q:3.8}
+In the corn futures contract, the following delivery months are available: March, May, July, September, and December.  
+State the contract that should be used for hedging when the hedge expires in (a) June, (b) July, (c) January.
+\end{qenv}
+\begin{solution}
+Choose the futures contract whose delivery month is **closest to but later than** the month of the hedge expiration:
+(a) July (b) September (c) March.
+\end{solution}
+
+% -------------------------------
+% Problem 3.9
+\begin{qenv}[Forward vs spot price]\label{q:3.9}
+Does a perfect hedge always succeed in locking in the current spot price of an asset for a future transaction? Explain.
+\end{qenv}
+\begin{solution}
+No. For example, using a forward contract to hedge a foreign-currency inflow locks in the **forward rate**, not the **spot rate**.  
+Hence a perfect hedge locks in certainty, not necessarily today’s spot price.
+\end{solution}
+
+% -------------------------------
+% Problem 3.10
+\begin{qenv}[Basis movements]\label{q:3.10}
+Explain why a short hedger’s position improves when the basis strengthens unexpectedly and worsens when the basis weakens unexpectedly.
+\end{qenv}
+\begin{solution}
+The basis is the amount by which the spot price exceeds the futures price.  
+A short hedger is long the asset and short futures.  
+When the basis strengthens ($S-F$ increases), the spot position gains more than the futures loss — the total position improves.  
+If the basis weakens, the total position worsens.
+
+\begin{formula}[Change in hedged position value]\label{f:basis-change}
+\[
+  \Delta \Pi = \Delta S - h\,\Delta F
+  \;\;\Rightarrow\;\;
+  \text{if } \Delta b = \Delta S - \Delta F > 0,\; \Pi \text{ improves}.
+\]
+\end{formula}
+\end{solution}
+
+% ===============================
+% Chapter 3 — Hedging Strategies Using Futures
+% Problems 3.11–3.20
+% ===============================
+
+% -------------------------------
+% Problem 3.11
+\begin{qenv}[FX hedging strategy]\label{q:3.11}
+Imagine you are the treasurer of a Japanese company exporting electronic equipment to the United States. Discuss how you would design a foreign exchange hedging strategy and the arguments you would use to sell the strategy to your fellow executives.
+\end{qenv}
+\begin{solution}
+The treasurer should (1) estimate future cash flows in JPY and USD; (2) use forwards/futures to lock in the exchange rate for USD cash flows; and (3) analyse how cash-flow magnitudes co-move with the exchange rate (pricing power in \(\text{USD}/\text{JPY}\) matters). Present to executives that hedging increases certainty (not expected profit): forwards/futures remove both upside and downside; options sacrifice a premium to remove downside only.
+
+\begin{formula}[FX forward hedge of USD receivables]\label{f:fx-forward}
+\[
+  \Pi \approx Q_{\text{USD}}\big(F_0^{\text{JPY}/\text{USD}} - S_T^{\text{JPY}/\text{USD}}\big)
+\]
+\end{formula}
+\textit{where } \(Q_{\text{USD}}\) = USD cash flow; \(F_0^{\text{JPY}/\text{USD}}\) = forward rate; \(S_T^{\text{JPY}/\text{USD}}\) = spot at receipt.
+\end{solution}
+
+% -------------------------------
+% Problem 3.12
+\begin{qenv}[Partial hedge implementation]\label{q:3.12}
+Suppose that in Example 3.2 of Section 3.3 the company decides to use a hedge ratio of 0.8. How does the decision affect the way in which the hedge is implemented and the result?
+\end{qenv}
+\begin{solution}
+With \(h=0.8\), take a long position in 16 December oil futures on June 8 at \$68.00, close Nov 10 when spot/futures are \$70.00/\$69.10. Gain on futures: \((69.10-68.00)\times 1{,}000 \times 16= \$17{,}600\). Effective cost of oil: \(20{,}000\times 70 - 17{,}600 = \$1{,}382{,}400\Rightarrow \$69.12\) per barrel (vs \$68.90 when fully hedged).
+
+\begin{formula}[Partial hedge contracts]\label{f:partial-hedge}
+\[
+  N = h\,\frac{Q_{\text{exp}}}{\text{contract size}}
+\]
+\end{formula}
+\textit{where } \(h\) = chosen hedge ratio; \(Q_{\text{exp}}\) = exposure quantity.
+\end{solution}
+
+% -------------------------------
+% Problem 3.13
+\begin{qenv}[Min-variance hedge — interpretation]\label{q:3.13}
+“If the minimum-variance hedge ratio is calculated as 1.0, the hedge must be perfect.” Is this statement true? Explain your answer.
+\end{qenv}
+\begin{solution}
+Not necessarily. The minimum-variance hedge ratio \(h^*=\rho_{SF}\,\sigma_S/\sigma_F\) can equal 1.0 with \(\rho_{SF}<1\) (e.g., \(\rho_{SF}=0.5\) and \(\sigma_S=2\sigma_F\)). With \(\rho_{SF}<1\) there is still basis risk, so the hedge is \emph{not} perfect.
+
+\begin{formula}[Minimum-variance hedge ratio]\label{f:opt-hedge-3}
+\[
+  h^* = \rho_{SF}\,\frac{\sigma_S}{\sigma_F}
+\]
+\end{formula}
+\textit{where } \(\rho_{SF}\) = correlation of \(\Delta S,\Delta F\); \(\sigma_S,\sigma_F\) = standard deviations of \(\Delta S,\Delta F\).
+\end{solution}
+
+% -------------------------------
+% Problem 3.14
+\begin{qenv}[Basis risk]\label{q:3.14}
+“If there is no basis risk, the minimum variance hedge ratio is always 1.0.” Is this statement true? Explain your answer.
+\end{qenv}
+\begin{solution}
+True. With no basis risk, \(\Delta S=\Delta F\Rightarrow \rho_{SF}=1\) and \(\sigma_S=\sigma_F\), so \(h^*=1\); the hedge locks in price changes exactly.
+\end{solution}
+
+% -------------------------------
+% Problem 3.15
+\begin{qenv}[Long hedge attractiveness]\label{q:3.15}
+“For an asset where futures prices are usually less than spot prices, long hedges are likely to be particularly attractive.” Explain.
+\end{qenv}
+\begin{solution}
+A buyer using a long hedge locks in a price close to the futures price. When \(F_0<S_0\) (backwardation), that locked-in cost is especially appealing to the buyer.
+\end{solution}
+
+% -------------------------------
+% Problem 3.16
+\begin{qenv}[Optimal hedge sizing]\label{q:3.16}
+The standard deviation of monthly changes in the spot price of live cattle is 1.2 (cents/lb). The standard deviation of monthly changes in the \emph{nearest} futures is 1.4 (cents/lb); correlation is 0.7. It is Oct 15. A beef producer must purchase 200,000 lb on Nov 15 and wants to use Dec live-cattle futures (40,000 lb/contract). What strategy should be followed?
+\end{qenv}
+\begin{solution}
+\(h^* = 0.7\times \frac{1.2}{1.4}=0.6\). Hedge the \(\,0.6\times 200{,}000=120{,}000\,\)lb exposure ⇒ take \(\frac{120{,}000}{40{,}000}=3\) long Dec contracts, close on Nov 15.
+
+\begin{formula}[Contracts from \(h^*\)]\label{f:contracts-from-h}
+\[
+  N^* = h^*\,\frac{Q_{\text{exp}}}{\text{contract size}}
+\]
+\end{formula}
+\textit{where } \(h^*\) from \cref{f:opt-hedge-3}; \(Q_{\text{exp}}\) = physical exposure.
+\end{solution}
+
+% -------------------------------
+% Problem 3.17
+\begin{qenv}[Production vs price risk]\label{q:3.17}
+A corn farmer argues “I do not use futures contracts for hedging. My real risk is that my whole crop gets wiped out by the weather.” Discuss. Should the farmer hedge expected production?
+\end{qenv}
+\begin{solution}
+If weather creates high volume uncertainty, shorting forwards on \emph{expected} output is dangerous: a poor harvest tends to coincide with higher prices, so short futures add losses to an already bad volume outcome. Hedging price while ignoring production risk can worsen outcomes; consider the full risk profile before hedging.
+\end{solution}
+
+% -------------------------------
+% Problem 3.18
+\begin{qenv}[Equity beta hedge]\label{q:3.18}
+On July 1, an investor holds 50,000 shares at \$30. They hedge market moves over a month using the September Mini S\&P 500 futures (index = 1{,}500; \$50 \(\times\) index). The stock’s beta is 1.3. What strategy should the investor follow? When is it profitable?
+\end{qenv}
+\begin{solution}
+Short \(N^* \approx \dfrac{\beta V}{F_0 \times \$50} = \dfrac{1.3\times 50{,}000 \times 30}{1{,}500 \times 50}\approx 26\) contracts. It’s profitable if the stock \emph{outperforms} the market relative to CAPM, i.e., realized return \(>\) \(\beta\) times market return.
+
+\begin{formula}[Index futures contracts for beta hedge]\label{f:beta-hedge-3}
+\[
+  N^* = \frac{(\beta_P-\beta_T)\,V_P}{F_0 \times \text{multiplier}}
+\]
+\end{formula}
+\textit{where } \(\beta_P\) = portfolio beta; \(\beta_T\) = target beta (0 for full hedge); \(V_P\) = portfolio value; \(F_0\) = futures level; multiplier = \$ per index point.
+\end{solution}
+
+% -------------------------------
+% Problem 3.19
+\begin{qenv}[Over-hedging impact]\label{q:3.19}
+Suppose in Table 3.5 the company uses a hedge ratio of 1.5. How does that change the implementation and result?
+\end{qenv}
+\begin{solution}
+At each stage short 150 contracts (vs 100). The aggregate gain from futures becomes \$0.55 per barrel; net result is \$0.85 per barrel better than the unadjusted case (details per Table 3.5 arithmetic).
+\end{solution}
+
+% -------------------------------
+% Problem 3.20
+\begin{qenv}[Daily settlement cash-flows]\label{q:3.20}
+A futures contract is used for hedging. Explain why daily settlement can create cash flow problems.
+\end{qenv}
+\begin{solution}
+If you short futures to hedge a future sale and spot rises, margin calls create near-term cash \emph{outflows}; the offsetting spot-sale \emph{inflow} arrives later—timing mismatch. Similarly for long futures hedging a purchase when spot falls.
+
+\begin{formula}[Margin-cashflow mismatch]\label{f:mtm-cash}
+\[
+  \text{Daily cash flow} \approx -\,\Delta F_t \times \text{position size};
+  \quad \text{economic hedge payoff realized at delivery/transaction date.}
+\]
+\end{formula}
+\textit{where } \(\Delta F_t\) = futures price change on day \(t\).
+\end{solution}
+
+% ===============================
+% Chapter 3 — Hedging Strategies Using Futures
+% Problems 3.21–3.29
+% ===============================
+
+% -------------------------------
+% Problem 3.21
+\begin{qenv}[Hedging rationale]\label{q:3.21}
+An airline executive has argued: “There is no point in our using oil futures. There is just as
+much chance that the price of oil in the future will be less than the futures price as there is that it
+will be greater than this price.” Discuss the executive’s viewpoint.
+\end{qenv}
+\begin{solution}
+It may be true that there is an equal chance of the future spot price being above or below the
+current futures price. However, that symmetry applies to speculation, not hedging.  
+Using futures to hedge is about risk reduction: the airline locks in a price, converting an uncertain
+cost into a known one. The company’s objective is to minimise volatility in operating cash flows,
+not to “beat” the market.  
+Shareholders can take speculative positions themselves; management’s responsibility is to
+stabilise results.
+\end{solution}
+
+% -------------------------------
+% Problem 3.22
+\begin{qenv}[Forward pricing]\label{q:3.22}
+Suppose the one-year gold lease rate is 1.5\% and the one-year risk-free rate is 5.0\%. Both rates
+are compounded annually. Use this information to calculate the maximum one-year forward
+price Goldman Sachs should quote for gold when the spot price is \$1,200.
+\end{qenv}
+\begin{solution}
+Goldman Sachs can borrow 1 oz of gold and sell it for \$1,200, invest the proceeds at 5\%, and
+repay the leased gold in one year at a cost of 1.5\%.  
+\[
+1200(1.05 - 0.015) = 1200(1.035) = 1242
+\]
+Hence, the forward price should not exceed \$1,242.
+
+\begin{formula}[Forward price with lease rate]\label{f:gold-forward}
+\[
+F_0 = S_0(1+r-q_L)
+\]
+\textit{where } \(S_0\) = spot price, \(r\) = risk-free rate, \(q_L\) = lease rate of gold.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 3.23
+\begin{qenv}[CAPM relationship]\label{q:3.23}
+The expected return on the S\&P 500 is 12\% and the risk-free rate is 5\%. What is the expected
+return on an investment with a beta of (a) 0.2, (b) 0.5, and (c) 1.4?
+\end{qenv}
+\begin{solution}
+Using the CAPM,
+\[
+E(R_i) = r_f + \beta_i\big(E(R_m)-r_f\big)
+\]
+\[
+\begin{aligned}
+(a)&:\; 0.05 + 0.2(0.12-0.05) = 0.064\;\text{or }6.4\%\\
+(b)&:\; 0.05 + 0.5(0.07) = 0.085\;\text{or }8.5\%\\
+(c)&:\; 0.05 + 1.4(0.07) = 0.148\;\text{or }14.8\%
+\end{aligned}
+\]
+
+\begin{formula}[Capital Asset Pricing Model]\label{f:capm}
+\[
+E(R_i) = r_f + \beta_i(E(R_m)-r_f)
+\]
+\textit{where } \(E(R_i)\) = expected return of asset \(i\), \(E(R_m)\) = expected market return,
+\(r_f\) = risk-free rate, and \(\beta_i\) = systematic risk coefficient.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 3.24
+\begin{qenv}[Cross-hedge]\label{q:3.24}
+A company wishes to hedge its exposure to a new fuel whose price changes have a 0.6
+correlation with gasoline futures price changes. The company will lose \$1 million for each
+1-cent increase in the price per gallon of the new fuel over the next three months. The new
+fuel’s price change has a standard deviation 50\% greater than price changes in gasoline futures.
+If gasoline futures are used to hedge, what should the hedge ratio be? What is the company’s
+exposure in gallons of the new fuel, and how many gasoline futures contracts should be traded?
+Each contract is 42 000 gallons.
+\end{qenv}
+\begin{solution}
+Hedge ratio \(h^* = 0.6\times1.5 = 0.9.\)
+Exposure = \$1 million per 1 cent = 100 million gallons.  
+Required hedge = 0.9 × 100 million = 90 million gallons.  
+Number of contracts = \(90{,}000{,}000/42{,}000 ≈ 2143.\)
+
+\begin{formula}[Cross-hedge ratio]\label{f:cross-hedge}
+\[
+h^* = \rho_{SF}\frac{\sigma_S}{\sigma_F}
+\]
+\textit{where } \(\rho_{SF}\) = correlation between changes in spot and futures prices,
+\(\sigma_S\), \(\sigma_F\) = their standard deviations.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 3.25
+\begin{qenv}[Performance evaluation]\label{q:3.25}
+A portfolio manager has maintained an actively managed portfolio with a beta of 0.2. During
+the last year the risk-free rate was 5\% and equities returned −30\%. The portfolio returned −10\%.
+Evaluate the manager’s claim that this performance was “good”.
+\end{qenv}
+\begin{solution}
+Expected return from CAPM:
+\[
+E(R_P) = 0.05 + 0.2(-0.30-0.05) = -0.02\text{ or }-2\%.
+\]
+Actual = −10\%, thus underperformed by 8 percentage points (α = −8\%).  
+The manager did worse than a passive mix of 20\% equities + 80\% risk-free assets.
+\end{solution}
+
+% -------------------------------
+% Problem 3.26
+\begin{qenv}[Empirical hedge ratio]\label{q:3.26}
+Use the following data on monthly changes in spot and futures prices to calculate the
+minimum-variance hedge ratio.
+\end{qenv}
+\begin{solution}
+Given sample covariances and variances (from Excel data),
+\[
+\rho_{SF}=0.981,\quad \sigma_S=0.4933,\quad \sigma_F=0.5116
+\]
+Hence,
+\[
+h^*=\rho_{SF}\frac{\sigma_S}{\sigma_F}=0.981\times\frac{0.4933}{0.5116}=0.946.
+\]
+
+\begin{formula}[Empirical minimum-variance hedge]\label{f:mv-hedge}
+\[
+h^* = \rho_{SF}\frac{\sigma_S}{\sigma_F}
+\]
+\textit{where } variables are estimated sample statistics.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 3.27
+\begin{qenv}[Portfolio beta adjustment]\label{q:3.27}
+It is July 16. A company has a \$100 million equity portfolio (β = 1.2) and wishes to use CME
+December S\&P 500 futures to change the portfolio beta to (a) 0.5, then (b) 1.5. The index is 1 000
+and each contract is \$250 × index.
+\end{qenv}
+\begin{solution}
+(a) Contracts to short:
+\[
+N^*=\frac{(1.2-0.5)100{,}000{,}000}{1000\times250}=280.
+\]
+(b) To increase β from 1.2 to 1.5, take a long position:
+\[
+N^*=\frac{(1.5-1.2)100{,}000{,}000}{1000\times250}=120.
+\]
+
+\begin{formula}[Beta adjustment using index futures]\label{f:beta-adjust}
+\[
+N^*=\frac{(\beta_P-\beta_T)V_P}{F_0\times\text{multiplier}}
+\]
+\textit{where } \(V_P\)=portfolio value, \(F_0\)=futures level, multiplier = \$ per index point.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 3.28
+\begin{qenv}[Two-month hedge simulation]\label{q:3.28}
+A fund manager has a \$50 million portfolio with β = 0.87 and wants to hedge market exposure
+for two months using three-month S\&P 500 futures (index = 1250, \$250 × index, risk-free rate 6\%,
+dividend yield 3\%, futures price 1259).  
+(a) How many contracts are required to eliminate exposure?  
+(b) Evaluate performance for index levels of 1 000 – 1 400.
+\end{qenv}
+\begin{solution}
+(a)
+\[
+N^*=\frac{0.87\times50{,}000{,}000}{1259\times250}=138.2\Rightarrow138\text{ contracts (short)}.
+\]
+(b) If the market falls, futures gains offset portfolio losses. Simulation table (see \cref{fig:3.28})
+shows net gains between \$431 750 – \$517 250 across scenarios.
+
+\begin{formula}[Portfolio hedge contracts]\label{f:beta-hedge-28}
+\[
+N^*=\frac{\beta_PV_P}{F_0\times\text{multiplier}}
+\]
+\textit{where } β = portfolio beta, \(V_P\)= portfolio value, \(F_0\)= futures level.
+\end{formula}
+\end{solution}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{img/q3-28.png}
+  \caption{Simulated index levels and portfolio gains for Problem 3.28.}
+  \label{fig:3.28}
+\end{figure}
+
+% -------------------------------
+% Problem 3.29
+\begin{qenv}[Rolling multi-period hedge]\label{q:3.29}
+It is October 2010. A company will purchase 1 million lb of copper every six months from
+February 2011 to August 2012. COMEX contracts (25 000 lb each) are used to hedge 80\% of
+exposure. Outline a hedging strategy and its results using the market prices provided.
+\end{qenv}
+\begin{solution}
+Hedge structure:  
+\begin{itemize}
+\item Feb 2011 → Long 32 Mar 2011 contracts  
+\item Aug 2011 → Long 32 Sep 2011 contracts  
+\item Feb 2012 → Roll Sep 2011 to Mar 2012 contracts  
+\item Aug 2012 → Roll Sep 2011 to Sep 2012 contracts
+\end{itemize}
+
+Effective purchase prices (¢/lb):  
+Feb 2011 = 371.56, Aug 2011 = 371.40, Feb 2012 = 373.48, Aug 2012 = 375.20.  
+The hedge stabilises copper costs within ±1\% of the average price.
+
+Initial margin = 128 × \$2 000 = \$256 000.  
+Margin calls occur when price drops > 2 ¢ on held contracts.
+\end{solution}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{img/q3-29.png}
+  \caption{Copper hedge roll structure for Problem 3.29.}
+  \label{fig:3.29}
+\end{figure}
+
+\setcounter{chapter}{4}% Skip source Chapter 4 (not included)
+
+% ===============================
+% Chapter 5 — Determination of Forward and Futures Prices
+% ===============================
+\chapter{Determination of Forward and Futures Prices}
+\label{chap:5}
+% -------------------------------
+% Problem 5.1
+\begin{qenv}[Short selling]\label{q:5.1}
+Explain what happens when an investor shorts a certain share.
+\end{qenv}
+\begin{solution}
+The broker borrows the shares from another client’s account and sells them.  
+To close the position, the investor must repurchase the shares so they can be replaced.  
+The short seller must pay the lender any dividends and other income during the borrowing
+period.  
+If the broker cannot locate stock to borrow, the investor is short squeezed and forced to cover
+immediately.
+\end{solution}
+
+% -------------------------------
+% Problem 5.2
+\begin{qenv}[Forward price vs. contract value]\label{q:5.2}
+What is the difference between the forward price and the value of a forward contract?
+\end{qenv}
+\begin{solution}
+The \textit{forward price} is the agreed price for future delivery.  
+The \textit{value} of the forward contract is initially zero but becomes positive or negative as the
+spot price changes.
+\end{solution}
+
+% -------------------------------
+% Problem 5.3
+\begin{qenv}[Forward pricing]\label{q:5.3}
+Suppose that you enter into a six-month forward contract on a non-dividend-paying stock
+when the stock price is \$30 and the risk-free rate (continuous compounding) is 12\% per annum.
+What is the forward price?
+\end{qenv}
+\begin{solution}
+\[
+F_0 = S_0 e^{rT} = 30 e^{0.12 \times 0.5} = 31.86
+\]
+
+\begin{formula}[Forward price — no income asset]\label{f:forward-basic}
+\[
+F_0 = S_0 e^{rT}
+\]
+\textit{where } \(S_0\) = spot price, \(r\) = continuously compounded risk-free rate, \(T\) = time to maturity.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 5.4
+\begin{qenv}[Stock index futures]\label{q:5.4}
+A stock index is 350, the risk-free rate is 8\% p.a. and the dividend yield is 4\% p.a.
+What is the four-month futures price?
+\end{qenv}
+\begin{solution}
+\[
+F_0 = S_0 e^{(r-q)T} = 350 e^{(0.08-0.04)\times 0.3333} = 354.7
+\]
+
+\begin{formula}[Index futures pricing]\label{f:index-futures}
+\[
+F_0 = S_0 e^{(r-q)T}
+\]
+\textit{where } \(q\) = dividend yield.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 5.5
+\begin{qenv}[Investment vs. consumption asset]\label{q:5.5}
+Explain why the futures price of gold can be calculated from its spot price and other
+observable variables whereas the futures price of copper cannot.
+\end{qenv}
+\begin{solution}
+Gold is an \textit{investment asset}; arbitrage keeps its futures price aligned with carry costs.
+Copper is a \textit{consumption asset}; holders derive non-monetary benefits (use in production)
+and often cannot short it.  
+Hence, there is an upper bound but no enforceable lower bound on the copper futures price.
+\end{solution}
+
+% -------------------------------
+% Problem 5.6
+\begin{qenv}[Cost of carry and convenience yield]\label{q:5.6}
+Explain carefully the meaning of the terms convenience yield and cost of carry.
+What is the relationship between futures price, spot price, convenience yield, and cost of carry?
+\end{qenv}
+\begin{solution}
+The \textit{cost of carry} \(c\) is the interest and storage cost minus any income from holding the
+asset.  
+The \textit{convenience yield} \(y\) measures the non-monetary benefit of owning the asset.  
+They are linked by:
+
+\begin{formula}[Futures–spot relationship]\label{f:futures-spot}
+\[
+F_0 = S_0 e^{(c-y)T}
+\]
+\textit{where } \(F_0\) = futures price, \(S_0\) = spot price, \(c\) = cost of carry, \(y\) = convenience yield.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 5.7
+\begin{qenv}[Foreign currency as yield asset]\label{q:5.7}
+Explain why a foreign currency can be treated as an asset providing a known yield.
+\end{qenv}
+\begin{solution}
+A foreign currency earns a known foreign interest rate.  
+In domestic terms, this interest income is a known percentage of the currency’s value — hence,
+it behaves like an asset with a continuous yield \(q = r_f\).
+\end{solution}
+
+% -------------------------------
+% Problem 5.8
+\begin{qenv}[Expected vs. futures price]\label{q:5.8}
+Is the futures price of a stock index greater than or less than the expected future value of the index? Explain.
+\end{qenv}
+\begin{solution}
+It is \textit{less} than the expected future index value because the index has positive systematic
+risk.  
+From the risk-neutral relationship \(F_0 = S_0 e^{(r-q)T}\) and expected return \(E[S_T] = S_0 e^{(\mu-q)T}\),
+we have \(r < \mu \Rightarrow F_0 < E[S_T]\).
+\end{solution}
+
+% -------------------------------
+% Problem 5.9
+\begin{qenv}[Forward valuation example]\label{q:5.9}
+A one-year long forward on a non-dividend-paying stock is entered when \(S_0=40\) and \(r=10\%\).
+(a) Find the forward price and initial contract value.  
+(b) Six months later, \(S_t=45\) and \(r=10\%\). Find the new forward price and contract value.
+\end{qenv}
+\begin{solution}
+(a) 
+\[
+F_0 = 40 e^{0.10\times1} = 44.21,\quad f_0 = 0
+\]
+(b)
+\[
+K = 44.21,\quad f = 45 - 44.21 e^{-0.10\times0.5} = 2.95
+\]
+\[
+F_t = 45 e^{0.10\times0.5} = 47.31
+\]
+
+\begin{formula}[Forward value during life]\label{f:forward-value}
+\[
+f = S_t - K e^{-r(T-t)}
+\]
+\textit{where } \(K\) = delivery price, \(f\) = contract value.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 5.10
+\begin{qenv}[Futures on dividend index]\label{q:5.10}
+The risk-free rate is 7\% p.a. (cont. comp.), dividend yield 3.2\%, and the index value is 150.
+Find the six-month futures price.
+\end{qenv}
+\begin{solution}
+\[
+F_0 = 150 e^{(0.07 - 0.032)\times0.5} = 152.88
+\]
+\end{solution}
+
+% ===============================
+% Chapter 5 — Determination of Forward and Futures Prices
+% Problems 5.11–5.20
+% ===============================
+
+% -------------------------------
+% Problem 5.11
+\begin{qenv}[Variable dividend yield]\label{q:5.11}
+The risk-free rate is 9\% (cont. comp.) and the dividend yield on a stock index varies throughout the year.  
+Dividends are 5\% in February, May, August, and November, and 2\% otherwise.  
+On July 31 the index is 1 300. What is the futures price for December 31 delivery?
+\end{qenv}
+\begin{solution}
+Average dividend yield \(q = \frac{3(0.02) + 2(0.05)}{5} = 0.032\).
+\[
+F_0 = S_0 e^{(r-q)T} = 1300 e^{(0.09-0.032)\times0.4167} = 1331.80
+\]
+
+\begin{formula}[Average yield futures pricing]\label{f:avg-yield}
+\[
+F_0 = S_0 e^{(r-\bar{q})T}
+\]
+\textit{where } \(\bar{q}\) = time-weighted average dividend yield.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 5.12
+\begin{qenv}[Arbitrage — index futures mispricing]\label{q:5.12}
+An index is 400, \(r=10\%\) p.a., \(q=4\%\) p.a., 4-month futures price = 405.  
+Identify any arbitrage opportunity.
+\end{qenv}
+\begin{solution}
+Theoretical price:
+\[
+F^* = 400 e^{(0.10-0.04)\times\frac{4}{12}} = 408.08
+\]
+Futures are undervalued (\(405<408.08\)).  
+Arbitrage:  
+1. Buy futures (long)  
+2. Short the underlying index.
+
+\begin{formula}[Arbitrage condition]\label{f:arb-condition}
+\[
+\text{If } F_0 < S_0 e^{(r-q)T},\ \text{buy futures and short spot.}
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 5.13
+\begin{qenv}[Interest rate differential]\label{q:5.13}
+From peso futures prices in Sept = 0.76375 and Dec = 0.75625, estimate the difference between Mexican and U.S. short-term interest rates.
+\end{qenv}
+\begin{solution}
+Difference \(=0.98\%\) per 3 months ≈ 3.92\% p.a.  
+Thus Mexico’s short-term rates exceeded U.S. rates by ≈ 3.9\% p.a.
+\end{solution}
+
+% -------------------------------
+% Problem 5.14
+\begin{qenv}[Currency futures arbitrage]\label{q:5.14}
+Swiss 2-month rate = 2\%, U.S. = 5\%, spot CHF = \$0.8000, futures = \$0.8100.  
+Identify any arbitrage.
+\end{qenv}
+\begin{solution}
+\[
+F^* = 0.8000 e^{(0.05-0.02)\times\frac{2}{12}} = 0.8040
+\]
+Actual \(F=0.8100\) → too high.  
+Arbitrage: buy Swiss francs, short CHF futures.
+\end{solution}
+
+% -------------------------------
+% Problem 5.15
+\begin{qenv}[Storage cost valuation]\label{q:5.15}
+Silver spot =\$15/oz, storage =\$0.24/yr payable quarterly in advance, \(r=10\%\).  
+Find the 9-month futures price.
+\end{qenv}
+\begin{solution}
+Present value of storage = 0.176.  
+\[
+F_0 = (15.000+0.176)e^{0.10\times0.75}=16.36
+\]
+\begin{formula}[Futures with storage cost]\label{f:storage-cost}
+\[
+F_0 = (S_0 + U)e^{rT}
+\]
+\textit{where } \(U\) = PV of storage costs.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 5.16
+\begin{qenv}[No-arbitrage inequality]\label{q:5.16}
+Show that when \(t_2>t_1\), no storage costs, and constant \(r\),
+\[
+F_2 \le F_1 e^{r(t_2-t_1)}.
+\]
+\end{qenv}
+\begin{solution}
+If \(F_2>F_1 e^{r(t_2-t_1)}\), long the short-term future, short the long-term one,  
+buy at \(t_1\) for \(F_1\) (financed at \(r\)), and deliver at \(t_2\) for \(F_2\).  
+The profit \(=F_2-F_1 e^{r(t_2-t_1)}>0\) violates no-arbitrage, hence the inequality holds.
+\end{solution}
+
+% -------------------------------
+% Problem 5.17
+\begin{qenv}[Forward vs futures hedge risk]\label{q:5.17}
+A company hedges a known foreign currency payment using forwards or futures.  
+Describe the risk introduced by daily settlement of futures.
+\end{qenv}
+\begin{solution}
+Futures gains/losses are realised daily; forwards settle once.  
+Thus timing of cash flows differs:  
+(a) Currency falls → forwards preferred.  
+(b) Currency rises → futures preferred.  
+(c) Rise then fall → futures slightly better.  
+(d) Fall then rise → forwards slightly better.
+\end{solution}
+
+% -------------------------------
+% Problem 5.18
+\begin{qenv}[Unbiased forward rate]\label{q:5.18}
+Under what circumstances is a forward exchange rate an unbiased predictor of the future spot rate?
+\end{qenv}
+\begin{solution}
+When the exchange rate has no systematic risk (uncorrelated with the market).  
+Then the risk premium is zero, and \(E[S_T]=F_0\).
+\end{solution}
+
+% -------------------------------
+% Problem 5.19
+\begin{qenv}[Index futures growth rate]\label{q:5.19}
+Show that the growth rate in an index futures price equals the excess return of the underlying portfolio over the risk-free rate.
+\end{qenv}
+\begin{solution}
+Given \(F_0=S_0 e^{(r-q)T}\) and \(F_1=S_1 e^{(r-q)(T-t)}\),
+\[
+\frac{F_1}{F_0}=e^{xt},
+\]
+where \(x\) = portfolio excess return.  
+Hence the futures price grows at the same rate as excess return.
+\end{solution}
+
+% -------------------------------
+% Problem 5.20
+\begin{qenv}[Deriving futures–spot link]\label{q:5.20}
+Prove equation (5.3): \(F_0=S_0 e^{(r-q)T}\) by constructing an arbitrage with a long asset position and a short futures position.
+\end{qenv}
+\begin{solution}
+Hold \(N\) units of the asset and reinvest income at rate \(q\); total holding = \(N e^{qT}\).  
+Short a futures at \(F_0\).  
+Risk-free cash flows imply \(S_0=N^{-1}F_0 e^{-(r-q)T}\Rightarrow F_0=S_0 e^{(r-q)T}\).  
+If \(F_0\neq S_0 e^{(r-q)T}\), arbitrageurs borrow or short accordingly until equality holds.
+
+\begin{formula}[Futures–spot parity]\label{f:futures-parity}
+\[
+F_0 = S_0 e^{(r-q)T}
+\]
+\end{formula}
+\end{solution}
+
+% ===============================
+% Chapter 5 — Determination of Forward and Futures Prices
+% Problems 5.21–5.31
+% ===============================
+
+% -------------------------------
+% Problem 5.21
+\begin{qenv}[Implied repo rate]\label{q:5.21}
+A Treasury bond is priced at \$980. The 3-month futures price is \$990.  
+The bond pays a coupon of \$20 in one month. Compute the implied repo rate.
+\end{qenv}
+\begin{solution}
+Cash flow at one month reduces the cost of carry.  
+Using simple compounding:
+\[
+r = \frac{F_0 - (S_0 - I)}{S_0 - I}\times\frac{12}{3}
+      = \frac{990 - (980 - 20)}{960}\times4 = 0.125\text{ or }12.5\%\,p.a.
+\]
+\begin{formula}[Implied repo rate]\label{f:repo-rate}
+\[
+r = \frac{F_0 - (S_0 - I)}{S_0 - I}\times\frac{12}{t_{\text{months}}}
+\]
+\textit{where } \(I\) = PV of income during carry period.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 5.22
+\begin{qenv}[Fair futures price of coupon bond]\label{q:5.22}
+A bond (8\% semi-annual coupon, 6 months to maturity) trades at \$99.25 (per \$100 par).  
+The risk-free rate is 6\% (semi-annual).  
+Find the 6-month futures price ignoring accrued interest.
+\end{qenv}
+\begin{solution}
+Present value of coupon = \$4 × \(e^{-0.06\times0.5}=3.88\).  
+\[
+F_0 = (99.25-3.88)e^{0.06\times0.5}=101.29
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 5.23
+\begin{qenv}[Index arbitrage — mispricing]\label{q:5.23}
+S\&P 500 = 1 200, dividend yield = 2.4\% p.a., 3-month futures = 1 220, \(r=5\%\) p.a. (cont.).  
+Is there an arbitrage?  
+\end{qenv}
+\begin{solution}
+Theoretical \(F^*=1200e^{(0.05-0.024)\times0.25}=1207.9<1220.\)  
+Futures overpriced ⇒ short futures, buy underlying.
+\end{solution}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{img/q5-23.png}
+  \caption{Index-futures arbitrage for Problem 5.23.}
+  \label{fig:5.23}
+\end{figure}
+
+% -------------------------------
+% Problem 5.24
+\begin{qenv}[Pricing with known income]\label{q:5.24}
+A stock pays dividends of \$0.50 in 2 months and \$0.50 in 5 months.  
+The 6-month risk-free rate is 8\% (cont.), and \(S_0=40\).  
+Find the theoretical forward price.
+\end{qenv}
+\begin{solution}
+PV(dividends)\(=0.50e^{-0.08\times2/12}+0.50e^{-0.08\times5/12}=0.979.\)
+\[
+F_0=(40-0.979)e^{0.08\times0.5}=41.63
+\]
+\begin{formula}[Forward with known income]\label{f:forward-income}
+\[
+F_0 = (S_0 - I)e^{rT}
+\]
+\textit{where } \(I\)= PV of discrete income during \(T\).
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 5.25
+\begin{qenv}[Continuous dividend yield]\label{q:5.25}
+A stock index \(S_0=900\) has a dividend yield \(q=0.02\).  
+Find the 9-month forward price if \(r=0.06\) (cont.).
+\end{qenv}
+\begin{solution}
+\[
+F_0 = 900e^{(0.06-0.02)\times0.75}=927.4
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 5.26
+\begin{qenv}[Gold lease rate and forward premium]\label{q:5.26}
+Spot gold =\$1 500, risk-free rate = 5\%, lease rate = 2\%, \(T=1\) year.  
+Find the fair forward price.
+\end{qenv}
+\begin{solution}
+\[
+F_0 = 1500(1.05-0.02)=1545
+\]
+Gold forward trades at a 3.0\% premium to spot.
+\end{solution}
+
+% -------------------------------
+% Problem 5.27
+\begin{qenv}[Futures–forwards divergence]\label{q:5.27}
+Explain when the futures price will exceed the forward price for the same underlying and maturity.
+\end{qenv}
+\begin{solution}
+When the futures price is positively correlated with interest rates.  
+Daily settlement allows reinvestment at higher rates after gains ⇒ futures >\,forward.  
+If negatively correlated, the reverse holds.
+\end{solution}
+
+% -------------------------------
+% Problem 5.28
+\begin{qenv}[Currency futures valuation]\label{q:5.28}
+Spot AUD/USD = 0.7600, domestic rate = 6\%, foreign rate = 2\%, \(T=0.5\).  
+Find the fair futures price.
+\end{qenv}
+\begin{solution}
+\[
+F_0 = 0.7600 e^{(0.06-0.02)\times0.5}=0.7753
+\]
+\begin{formula}[Currency forward parity]\label{f:fx-parity}
+\[
+F_0 = S_0 e^{(r_d - r_f)T}
+\]
+\textit{where } \(r_d,r_f\) are domestic and foreign risk-free rates.
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 5.29
+\begin{qenv}[Fair price — income bond]\label{q:5.29}
+A 1-year forward on a bond paying 8\% semi-annual coupons has spot = \$100, \(r=6\%\).  
+Find the fair forward price.
+\end{qenv}
+\begin{solution}
+PV(coupons)\(=4e^{-0.06\times0.5}+4e^{-0.06\times1}=7.77.\)
+\[
+F_0=(100-7.77)e^{0.06\times1}=97.98
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 5.30
+\begin{qenv}[Forward valuation after initiation]\label{q:5.30}
+A 1-year forward was entered when \(S_0=70\), \(r=10\%\), \(K=77.32\).  
+After 9 months, \(S_t=73\), find the value of the contract.
+\end{qenv}
+\begin{solution}
+\[
+f_t = 73 - 77.32 e^{-0.10\times0.25} = -3.66
+\]
+Forward is worth −\$3.66 (short position gains).
+\end{solution}
+
+% -------------------------------
+% Problem 5.31
+\begin{qenv}[Synthetic forward]\label{q:5.31}
+Show how to create a synthetic forward contract using borrowing, lending, and spot/futures positions.
+\end{qenv}
+\begin{solution}
+\begin{itemize}
+\item Long forward = long spot + borrow \(S_0\) at \(r\) − short future.  
+\item Short forward = short spot + lend \(S_0\) at \(r\) + long future.
+\end{itemize}
+Equivalent payoff is:
+\[
+f = S_T - S_0 e^{rT}
+\]
+\begin{formula}[Synthetic forward construction]\label{f:synthetic-fwd}
+\[
+\text{Long forward} = \text{Long asset} + \text{Borrow PV}
+\]
+\end{formula}
+\end{solution}
+
+\setcounter{chapter}{8}% Skip source Chapters 6–8 (not included)
+% ===============================
+% Chapter 9 — Mechanics of Options Markets
+% ===============================
+\chapter{Mechanics of Options Markets}
+\label{chap:9}
+
+% -------------------------------
+% Problem 9.1
+\begin{qenv}[Long put payoff]\label{q:9.1}
+An investor buys a European put on a share for \$3. The stock price is \$42 and the strike price is \$40. Under what circumstances does the investor make a profit? Under what circumstances will the option be exercised? Draw a diagram showing the variation of the investor’s profit with the stock price at the maturity of the option.
+\end{qenv}
+\begin{solution}
+The investor makes a profit if the stock price at maturity is less than \$37. The option will be exercised if the stock price is less than \$40 at maturity.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{img/q9-1.png}
+  \caption{Investor’s profit in Problem 9.1 (Figure S9.1).}
+  \label{fig:9.1}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 9.2
+\begin{qenv}[Short call payoff]\label{q:9.2}
+An investor sells a European call on a share for \$4. The stock price is \$47 and the strike price is \$50. Under what circumstances does the investor make a profit? Under what circumstances will the option be exercised? Draw a diagram showing the variation of the investor’s profit with the stock price at the maturity of the option.
+\end{qenv}
+\begin{solution}
+The investor makes a profit if the stock price at maturity is below \$54. If the stock price is below \$50, the option is not exercised and the profit is \$4. If the stock price is between \$50 and \$54, the option is exercised and the profit is between \$0 and \$4.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{img/q9-2.png}
+  \caption{Investor’s profit in Problem 9.2 (Figure S9.2).}
+  \label{fig:9.2}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 9.3
+\begin{qenv}[Put–call + forward relation]\label{q:9.3}
+An investor sells a European call option with strike \(K\) and maturity \(T\) and buys a put with the same \(K\) and \(T\). Describe the investor’s position.
+\end{qenv}
+\begin{solution}
+The payoff is \(\max(K-S_T,0)+\max(S_T-K,0)=K-S_T\) in all circumstances. The position is equivalent to a short forward with delivery price \(K\).
+
+\begin{formula}[Short forward equivalence]\label{f:short-fwd}
+\[
+\text{Long put} + \text{Short call} = \text{Short forward at }K.
+\]
+\end{formula}
+\end{solution}
+
+% -------------------------------
+% Problem 9.4
+\begin{qenv}[Margins on writers]\label{q:9.4}
+Explain why margins are required when clients write options but not when they buy options.
+\end{qenv}
+\begin{solution}
+Buyers pay the premium up front and have no future liabilities; writers face potential future liabilities, so margins are required to mitigate default risk.
+\end{solution}
+
+% -------------------------------
+% Problem 9.5
+\begin{qenv}[Cycle months]\label{q:9.5}
+A stock option is on a February, May, August, and November cycle. What options trade on (a) April 1 and (b) May 30?
+\end{qenv}
+\begin{solution}
+(a) April, May, August, November. \quad (b) June, July, August, November.
+\end{solution}
+
+% -------------------------------
+% Problem 9.6
+\begin{qenv}[Terms after 2-for-1 split]\label{q:9.6}
+A company declares a 2-for-1 stock split. Explain how the terms change for a call option with a strike price of \$60.
+\end{qenv}
+\begin{solution}
+The strike becomes \$30 and the contract covers twice as many shares.
+\end{solution}
+
+% -------------------------------
+% Problem 9.7
+\begin{qenv}[Employee vs exchange options]\label{q:9.7}
+“Employee stock options issued by a company are different from regular exchange-traded call options on the company’s stock because they can affect the capital structure of the company.” Explain.
+\end{qenv}
+\begin{solution}
+Exercising employee options typically issues new shares (affecting equity). Exchange-traded option exercise transfers existing shares and does not change capital structure.
+\end{solution}
+
+% -------------------------------
+% Problem 9.8
+\begin{qenv}[OMX vs OTC FX options]\label{q:9.8}
+Pros and cons for (a) NASDAQ OMX and (b) over-the-counter market for FX options?
+\end{qenv}
+\begin{solution}
+OMX: standardized terms, virtually no credit risk. OTC: tailor-made to needs, but introduces counterparty credit risk.
+\end{solution}
+
+% -------------------------------
+% Problem 9.9
+\begin{qenv}[Long call payoff]\label{q:9.9}
+A European call to buy a share for \$100 costs \$5 and is held to maturity. When is there a profit? When is it exercised? Draw the profit diagram.
+\end{qenv}
+\begin{solution}
+Ignoring time value, profit if \(S_T>105\). Exercise if \(S_T>100\). For \(100<S_T<105\) the option is exercised but overall loss occurs.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{img/q9-3.png}
+  \caption{Profit from long call in Problem 9.9 (Figure S9.3).}
+  \label{fig:9.3}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 9.10
+\begin{qenv}[Short put payoff]\label{q:9.10}
+A European put to sell a share for \$60 costs \$8 and is held to maturity. When does the seller make a profit? When is the option exercised? Draw the profit diagram.
+\end{qenv}
+\begin{solution}
+Ignoring time value, the seller profits if \(S_T>52\). The option is exercised if \(S_T<60\). For \(52<S_T<60\) the option is exercised but the seller still profits.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{img/q9-4.png}
+  \caption{Profit from short put in Problem 9.10 (Figure S9.4).}
+  \label{fig:9.4}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 9.11
+\begin{qenv}[Long fwd + long put]\label{q:9.11}
+Describe the terminal value of a portfolio: a newly entered long forward and a long European put with the same maturity and strike equal to the forward price at inception. Show the put has the same value as a European call with the same strike and maturity.
+\end{qenv}
+\begin{solution}
+Forward payoff \(S_T - F_0\); put payoff \(\max(F_0 - S_T,0)\). Sum is \(\max(S_T-F_0,0)\), which equals a call payoff with strike \(F_0\). Since the forward is initially worth zero, put and call have the same value at inception.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{img/q9-5.png}
+  \caption{Profit from portfolio in Problem 9.11 (Figure S9.5).}
+  \label{fig:9.5}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 9.12
+\begin{qenv}[Strangle payoff]\label{q:9.12}
+A trader buys a call with strike \$45 (cost \$3) and a put with strike \$40 (cost \$4), same maturity. Draw the profit diagram.
+\end{qenv}
+\begin{solution}
+For \(S_T<40\), profit \(=40-S_T-7=33-S_T\). For \(40\le S_T\le45\), loss \(=7\). For \(S_T>45\), profit \(=S_T-45-7=S_T-52\). Profit if \(S_T<33\) or \(S_T>52\). (This is a strangle.)
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{img/q9-6.png}
+  \caption{Profit from strangle in Problem 9.12 (Figure S9.6).}
+  \label{fig:9.6}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 9.13
+\begin{qenv}[American ≥ European]\label{q:9.13}
+Explain why an American option is always worth at least as much as a European option with the same strike and maturity.
+\end{qenv}
+\begin{solution}
+The American holder has all the rights of the European holder and more (early exercise), so the value cannot be lower; otherwise arbitrage exists.
+\end{solution}
+
+% -------------------------------
+% Problem 9.14
+\begin{qenv}[American ≥ intrinsic]\label{q:9.14}
+Explain why an American option is always worth at least its intrinsic value.
+\end{qenv}
+\begin{solution}
+Immediate exercise is permitted; if price were below intrinsic, buying and exercising would lock in a profit.
+\end{solution}
+
+% -------------------------------
+% Problem 9.15
+\begin{qenv}[Write put vs buy call]\label{q:9.15}
+Explain carefully the difference between writing a put option and buying a call option.
+\end{qenv}
+\begin{solution}
+Writing a put payoff: \(\min(S_T-K,0)\). Buying a call payoff: \(\max(S_T-K,0)\). The counterparty chooses exercise for the written put (adverse selection), whereas the call holder chooses exercise when favorable.
+\end{solution}
+
+% -------------------------------
+% Problem 9.16
+\begin{qenv}[Options vs forwards for FX hedging]\label{q:9.16}
+Discuss advantages and disadvantages of using options vs forward contracts to hedge FX risk.
+\end{qenv}
+\begin{solution}
+Forwards lock in a rate (eliminate uncertainty) but may yield worse outcomes than no hedge; options insure against adverse moves while retaining upside, but require an up-front premium.
+\end{solution}
+
+% -------------------------------
+% Problem 9.17
+\begin{qenv}[Contract adjustments]\label{q:9.17}
+An exchange-traded call covers 500 shares, strike \$40, four months to maturity. Explain the effect on the terms when there is (a) a 10\% stock dividend, (b) a 10\% cash dividend, (c) a 4-for-1 split.
+\end{qenv}
+\begin{solution}
+(a) Shares \(=500\times1.1=550\), strike \(=40/1.1=36.36\).  
+(b) No change (cash dividends typically do not trigger contract adjustment).  
+(c) Shares \(=500\times4=2{,}000\), strike \(=40/4=10\).
+\end{solution}
+
+% -------------------------------
+% Problem 9.18
+\begin{qenv}[Moneyness observation]\label{q:9.18}
+“If most call options on a stock are in the money, it is likely the stock price has risen rapidly in recent months.” Discuss.
+\end{qenv}
+\begin{solution}
+Listings begin near-the-money by rule. If most calls are now ITM, the stock likely rose since listing began.
+\end{solution}
+
+% -------------------------------
+% Problem 9.19
+\begin{qenv}[Unexpected cash dividend effect]\label{q:9.19}
+What is the effect of an unexpected cash dividend on (a) a call price and (b) a put price?
+\end{qenv}
+\begin{solution}
+On the ex-date, the stock drops by the dividend unexpectedly to option holders; call values fall and put values rise.
+\end{solution}
+
+% -------------------------------
+% Problem 9.20
+\begin{qenv}[Cycle listing dates]\label{q:9.20}
+Options on General Motors are on a March, June, September, December cycle. What trades on (a) Mar 1, (b) Jun 30, (c) Aug 5?
+\end{qenv}
+\begin{solution}
+(a) March, April, June, September. \quad (b) July, August, September, December. \quad (c) August, September, December, March (longer-dated may also trade).
+\end{solution}
+
+% -------------------------------
+% Problem 9.21
+\begin{qenv}[Bid–offer cost]\label{q:9.21}
+Explain why the market maker’s bid–offer spread is a real cost to options investors.
+\end{qenv}
+\begin{solution}
+Investors typically buy at the offer and sell at the bid; each round-trip embeds a cost equal to half the spread (relative to fair mid).
+\end{solution}
+
+% -------------------------------
+% Problem 9.22
+\begin{qenv}[Initial margin on naked calls]\label{q:9.22}
+A U.S. investor writes five naked call contracts. Premium \$3.50, strike \$60, stock \$57. What is the initial margin?
+\end{qenv}
+\begin{solution}
+Compute both and take the greater:  
+\(500(3.5+0.2\times57-3)=\$5{,}950\) and \(500(3.5+0.1\times57)=\$4{,}600\).  
+Initial margin \$5,950, part offset by the \$1,750 premium received.
+\end{solution}
+
+% -------------------------------
+% Problem 9.23
+\begin{qenv}[Protective put + covered call]\label{q:9.23}
+\(S_0=\$40\). One-year European put \(K=30\) costs \$7; European call \(K=50\) costs \$5. An investor buys 100 shares, shorts 100 calls, and buys 100 puts. Draw the P/L vs stock price. How does it change if the investor uses 200 calls and 200 puts?
+\end{qenv}
+\begin{solution}
+Case 1: For \(S_T<30\), loss \$1{,}200; from 30 to 50, profit increases from \(-\$1{,}200\) to \$800; above 50, profit is \$800. Case 2: Zigzag profile when doubling options; many payoff patterns can be created via calls, puts, and stock.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{img/q9-7.png}
+  \caption{Profit in first case (Figure S9.7) and second case (Figure S9.8) for Problem 9.23.}
+  \label{fig:9.7-9.8}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 9.24
+\begin{qenv}[Executive options critique]\label{q:9.24}
+Discuss the viewpoint that executives can do very well from stock options when markets rise even if the company underperforms peers. Suggest alternatives reflecting relative performance.
+\end{qenv}
+\begin{solution}
+Traditional plans reward market beta. Relative-performance stock options set \(K_t=S_0(I_t/I_0)\), paying based on outperformance vs an industry index. This better targets superior performance (though firms fear talent loss if peers do not adopt such plans).
+\end{solution}
+
+% -------------------------------
+% Problem 9.25
+\begin{qenv}[American put value (DerivaGem)]\label{q:9.25}
+Value an American put (Binomial American, 50 steps) on a non-dividend stock with \(S_0=\$30\), \(K=\$32\), \(r=5\%\), \(\sigma=30\%\), \(T=1.5\).  
+(a) Intrinsic value? (b) Time value? (c) What would zero time value indicate? (d) Stock price threshold (trial and error) for zero time value?
+\end{qenv}
+\begin{solution}
+Model value 4.57. Intrinsic \(=2.00\). Time value \(=2.57\). Zero time value indicates optimal immediate exercise; option value equals intrinsic. Time value disappears around \(S\le 21.6\) (≈21.3 with 500 steps).
+\end{solution}
+
+% -------------------------------
+% Problem 9.26
+\begin{qenv}[Extraordinary dividend adjustment]\label{q:9.26}
+Microsoft announced a \$3 dividend (ex-date Nov 17, 2004; payment Dec 2, 2004) and adjusted employee options so each strike became
+\[
+K' = K \times \frac{\text{ClosingPrice} - 3.00}{\text{ClosingPrice}},
+\]
+and the number of shares per option became
+\[
+N' = N \times \frac{\text{ClosingPrice}}{\text{ClosingPrice} - 3.00}.
+\]
+Evaluate this vs exchange adjustments for extraordinary dividends.
+\end{qenv}
+\begin{solution}
+Example: with Closing Price \$28 and 1{,}000 options at \(K=\$24\), new \(K'=21.4286\), shares \(=1{,}120\). Exchanges typically keep shares constant and reduce strike by \$3 (to \$21). Microsoft’s rule preserves the same basic economic trade (pay \$24k for stock worth \$28k), arguably fairer; volatility likely rises after the cash transfer, slightly benefiting option value.
+\end{solution}
+
+% ===============================
+% Chapter 10 — Properties of Stock Options
+% ===============================
+\chapter{Properties of Stock Options}
+\label{chap:10}
+
+% -------------------------------
+% Problem 10.1
+\begin{qenv}[Determinants of option value]\label{q:10.1}
+List the six factors affecting stock option prices.
+\end{qenv}
+\begin{solution}
+The six factors are:
+\begin{enumerate}
+  \item Current stock price, \(S_0\)
+  \item Strike price, \(K\)
+  \item Risk-free interest rate, \(r\)
+  \item Volatility of the stock price, \(\sigma\)
+  \item Time to maturity, \(T\)
+  \item Dividends expected during the option’s life
+\end{enumerate}
+\end{solution}
+
+% -------------------------------
+% Problem 10.2
+\begin{qenv}[Lower bound — call]\label{q:10.2}
+What is a lower bound for the price of a four-month call option on a non-dividend-paying stock when \(S_0=28\), \(K=25\), and \(r=8\%\) per annum?
+\end{qenv}
+\begin{solution}
+\[
+c \ge S_0 - Ke^{-rT} = 28 - 25e^{-0.08\times 4/12} = \$3.66
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 10.3
+\begin{qenv}[Lower bound — put]\label{q:10.3}
+Find the lower bound for a one-month European put on a non-dividend-paying stock when \(S_0=12\), \(K=15\), and \(r=6\%\) p.a.
+\end{qenv}
+\begin{solution}
+\[
+p \ge Ke^{-rT} - S_0 = 15e^{-0.06\times 1/12} - 12 = \$2.93
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 10.4
+\begin{qenv}[Early exercise — call]\label{q:10.4}
+Give two reasons why early exercise of an American call on a non-dividend-paying stock is not optimal.
+\end{qenv}
+\begin{solution}
+\begin{enumerate}
+  \item Delaying exercise delays the payment of \(K\), allowing the holder to earn interest longer.
+  \item Delaying exercise maintains insurance against \(S_T < K\).
+\end{enumerate}
+Even if \(r=0\), early exercise forfeits potential future gains without benefit.
+\end{solution}
+
+% -------------------------------
+% Problem 10.5
+\begin{qenv}[Trade-off for American puts]\label{q:10.5}
+Explain: “The early exercise of an American put is a trade-off between the time value of money and the insurance value of a put.”
+\end{qenv}
+\begin{solution}
+Early exercise ends insurance (the right to sell for \(K\)) but allows the holder to receive \(K\) now and earn interest until expiry. The decision balances these opposing effects.
+\end{solution}
+
+% -------------------------------
+% Problem 10.6
+\begin{qenv}[American vs European calls]\label{q:10.6}
+Why is an American call on a dividend-paying stock always worth at least its intrinsic value? Is the same true for a European call?
+\end{qenv}
+\begin{solution}
+An American call can always be exercised to obtain intrinsic value.  
+A European call may be worth less than its intrinsic value if a large dividend will soon reduce the stock price, as it cannot be exercised early.
+\end{solution}
+
+% -------------------------------
+% Problem 10.7
+\begin{qenv}[Put–call parity example]\label{q:10.7}
+A non-dividend stock \(S_0=19\), \(K=20\), \(r=4\%\), \(T=0.25\), call \(c=1\). Find the European put price.
+\end{qenv}
+\begin{solution}
+\[
+p = c + Ke^{-rT} - S_0 = 1 + 20e^{-0.04\times0.25} - 19 = \$1.80
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 10.8
+\begin{qenv}[No parity for American options]\label{q:10.8}
+Why can’t we derive a put–call parity for American options?
+\end{qenv}
+\begin{solution}
+Because of uncertain early exercise timing — portfolios with identical terminal payoffs need not be identical earlier if early exercise can alter cash flows.
+\end{solution}
+
+% -------------------------------
+% Problem 10.9
+\begin{qenv}[Call lower bound]\label{q:10.9}
+Find a lower bound for a six-month call on a non-dividend stock with \(S_0=80\), \(K=75\), \(r=10\%\).
+\end{qenv}
+\begin{solution}
+\[
+c \ge S_0 - Ke^{-rT} = 80 - 75e^{-0.10\times0.5} = \$8.66
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 10.10
+\begin{qenv}[Put lower bound]\label{q:10.10}
+Find a lower bound for a two-month European put on a non-dividend-paying stock when \(S_0=58\), \(K=65\), and \(r=5\%\).
+\end{qenv}
+\begin{solution}
+\[
+p \ge Ke^{-rT} - S_0 = 65e^{-0.05\times2/12} - 58 = \$6.46
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 10.11
+\begin{qenv}[Arbitrage with dividend-paying call]\label{q:10.11}
+A four-month European call on a stock (dividend \$0.80 in one month) is priced at \$5.  
+Given \(S_0=64\), \(K=60\), \(r=12\%\), find any arbitrage.
+\end{qenv}
+\begin{solution}
+PV(strike) \(=60e^{-0.12\times4/12}=57.65\), PV(dividend) \(=0.80e^{-0.12\times1/12}=0.79\).  
+Since \(5 < 64 - 57.65 - 0.79\), the call is underpriced.  
+Arbitrage: buy call, short stock. Net inflow \(=59\).  
+Hedge dividends with \(0.79\) at 12\%. Guaranteed profit PV \(=\$0.56\).
+\end{solution}
+
+% -------------------------------
+% Problem 10.12
+\begin{qenv}[Arbitrage with underpriced put]\label{q:10.12}
+A one-month European put costs \$2.50. \(S_0=47\), \(K=50\), \(r=6\%\). Identify arbitrage.
+\end{qenv}
+\begin{solution}
+PV(\(K\)) \(=49.75\). Since \(2.50 < 49.75 - 47 = 2.75\), buy stock + put, borrow \(49.50\).  
+Guaranteed PV profit \(=\$0.25\) regardless of outcome.
+\end{solution}
+
+% -------------------------------
+% Problem 10.13
+\begin{qenv}[Early exercise conditions]\label{q:10.13}
+Why does early exercise of an American put become more attractive as \(r\) increases and volatility decreases?
+\end{qenv}
+\begin{solution}
+Higher \(r\) increases interest income from receiving \(K\) early.  
+Lower \(\sigma\) reduces insurance value. Both encourage early exercise.
+\end{solution}
+
+% -------------------------------
+% Problem 10.14
+\begin{qenv}[Put–call parity with dividends]\label{q:10.14}
+A European call (\(K=30\)) sells for \$2. Stock \$29, dividends of \$0.50 in 2 and 5 months, \(r=10\%\). Find the European put price.
+\end{qenv}
+\begin{solution}
+\[
+p = c + Ke^{-rT} + D - S_0 = 2 + 30e^{-0.10\times0.5} + (0.5e^{-0.10\times2/12}+0.5e^{-0.10\times5/12}) - 29 = \$2.51
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 10.15
+\begin{qenv}[Arbitrage from mispriced put]\label{q:10.15}
+Explain the arbitrage if the European put in Problem 10.14 were \$3.00.
+\end{qenv}
+\begin{solution}
+Too high relative to parity (\$2.51).  
+Buy call, short put, short stock → receive \$30 now; invest at 10\%.  
+Guaranteed profit PV \(=0.49\).
+\end{solution}
+
+% -------------------------------
+% Problem 10.16
+\begin{qenv}[Bounds for American put]\label{q:10.16}
+A call costs \$4. \(S_0=31\), \(K=30\), \(r=8\%\), \(T=0.25\). Find bounds for the American put.
+\end{qenv}
+\begin{solution}
+\[
+S_0 - K \le C - P \le S_0 - Ke^{-rT}
+\]
+\[
+31 - 30 \le 4 - P \le 31 - 30e^{-0.08\times0.25}
+\]
+\[
+1 \le 4 - P \le 1.59 \Rightarrow 2.41 \le P \le 3.00
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 10.17
+\begin{qenv}[Arbitrage from overvalued put]\label{q:10.17}
+Explain the arbitrage in Problem 10.16 if the American put exceeds \$3.00.
+\end{qenv}
+\begin{solution}
+Sell the overpriced put, short the stock, buy the call.  
+Receive \$30 today and repay at exercise when stock is delivered; guaranteed positive PV profit.
+\end{solution}
+
+% -------------------------------
+% Problem 10.18
+\begin{qenv}[Proof of equation (10.7)]\label{q:10.18}
+Prove: \(S_0 - Ke^{-rT} \le C - P \le S_0 - K\).
+\end{qenv}
+\begin{solution}
+Consider portfolios:
+\begin{itemize}
+  \item \(I\): European call + cash \(K\)
+  \item \(J\): American put + 1 share
+\end{itemize}
+Show \(I \ge J\) for all times using parity and dominance under early exercise. Hence derive the inequality.
+\end{solution}
+
+% -------------------------------
+% Problem 10.19
+\begin{qenv}[Proof of equation (10.11)]\label{q:10.19}
+Prove the inequality with dividends:
+\[
+S_0 - D - Ke^{-rT} \le C - P \le S_0 - D - K
+\]
+\end{qenv}
+\begin{solution}
+As in Problem 10.18, but include PV(dividends) \(D\).  
+Portfolio \(I\): European call + cash \((K+D)\).  
+Portfolio \(J\): American put + stock.  
+The result follows as \(C-P \ge S_0 - D - K\) and \(\le S_0 - D - Ke^{-rT}\).
+\end{solution}
+
+% -------------------------------
+% Problem 10.20
+\begin{qenv}[Employee stock options]\label{q:10.20}
+How does the non-transferability of employee stock options affect early exercise?
+\end{qenv}
+\begin{solution}
+Unable to sell, employees may exercise early for liquidity or to lock in uncertain gains, especially when unable or prohibited from shorting company stock.
+\end{solution}
+
+% -------------------------------
+% Problem 10.21
+\begin{qenv}[DerivaGem verification]\label{q:10.21}
+Use DerivaGem to verify Figures 10.1 and 10.2.
+\end{qenv}
+\begin{solution}
+Input parameters: \(S_0=50\), \(\sigma=30\%\), \(r=5\%\), \(T=1\), \(K=50\), no dividends.  
+Black–Scholes call price = 7.1556.  
+Generate graphs with Asset Price on x-axis, Option Price on y-axis.  
+Changing “Option Type” to put reproduces the other figures (Figures 10.1–10.2).
+\end{solution}
+
+% -------------------------------
+% Problem 10.22
+\begin{qenv}[Dividend arbitrage parity]\label{q:10.22}
+A 3-month European call and put on a stock (both \$3) with \(S_0=19\), \(K=20\), \(r=10\%\), and a \$1 dividend in one month. Find arbitrage.
+\end{qenv}
+\begin{solution}
+Parity gives \(p=4.50\). Put undervalued.  
+Arbitrage: buy put + stock, short call.  
+Guaranteed profit PV \(=\$1.50\).
+\end{solution}
+
+% -------------------------------
+% Problem 10.23
+\begin{qenv}[Convexity inequality — calls]\label{q:10.23}
+Show that for calls with equal spacing \(K_3-K_2=K_2-K_1\):
+\[
+c_2 \le 0.5(c_1 + c_3)
+\]
+\end{qenv}
+\begin{solution}
+Construct a portfolio: long 1 call at \(K_1\), long 1 at \(K_3\), short 2 at \(K_2\).  
+Payoff is always non-negative; hence \(c_1 + c_3 - 2c_2 \ge 0\).
+\end{solution}
+
+% -------------------------------
+% Problem 10.24
+\begin{qenv}[Convexity inequality — puts]\label{q:10.24}
+Find the analogous inequality for puts.
+\end{qenv}
+\begin{solution}
+Similarly,
+\[
+p_2 \le 0.5(p_1 + p_3)
+\]
+Proved via parity or identical portfolio argument with puts.
+\end{solution}
+
+% -------------------------------
+% Problem 10.25
+\begin{qenv}[Corporate debt as options]\label{q:10.25}
+A leveraged firm has debt face value \(D\) maturing in 1 year. Express positions of (a) manager and (b) debt holders as options on firm value \(V\).  
+(c) How can the manager increase the value of their position?
+\end{qenv}
+\begin{solution}
+(a) Manager payoff: \(\max(V_T - D, 0)\) — equivalent to a call on firm value.  
+(b) Debt payoff: \(\min(V_T, D) = D - \max(D - V_T, 0)\) — risk-free debt + short put on firm.  
+(c) Increase volatility or firm value — both increase call value.
+\end{solution}
+
+% -------------------------------
+% Problem 10.26
+\begin{qenv}[Option value vs maturity]\label{q:10.26}
+Given \(S_0=41\), \(K=40\), \(r=6\%\), \(\sigma=35\%\), \(T=1\), dividend \$0.50 at 6 months, use DerivaGem to find:
+(a) Call price, (b) Put price, (c) Verify parity, (d) Behaviour as \(T\to\infty\).
+\end{qenv}
+\begin{solution}
+(a) Call = 6.9686, (b) Put = 4.1244.  
+Check: \(c + D + Ke^{-rT} = 6.9686 + 0.5e^{-0.06\times0.5} + 40e^{-0.06} = 45.12\); \(p + S_0 = 45.12\).  
+As \(T \to \infty\): call \(\to S_0\), put \(\to 0\).
+\end{solution}
+
+% -------------------------------
+% Problem 10.27
+\begin{qenv}[American vs European put valuation]\label{q:10.27}
+Put on non-dividend stock: \(S_0=40\), \(K=42\), \(r=2\%\), \(\sigma=25\%\), \(T=0.25\). Use DerivaGem to find:
+(a) European price, (b) American price, (c) Point \(B\) in Figure 10.7.
+\end{qenv}
+\begin{solution}
+(a) European = \$3.06, (b) American = \$3.08, (c) \(S_B \approx 35.4\).  
+Point \(B\) where option value = intrinsic value.
+\end{solution}
+
+
+% ===============================
+% Chapter 11 — Trading Strategies Involving Options
+% ===============================
+\chapter{Trading Strategies Involving Options}
+\label{chap:11}
+
+% -------------------------------
+% Problem 11.1
+\begin{qenv}[Protective put]\label{q:11.1}
+What is meant by a protective put? What position in call options is equivalent to a protective put?
+\end{qenv}
+\begin{solution}
+A protective put consists of a long position in a put option combined with a long position in the underlying shares.  
+It is equivalent to a long position in a call option plus a certain amount of cash, as shown by put–call parity:
+\[
+S_0 + p = c + Ke^{-rT} + D
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 11.2
+\begin{qenv}[Bear spread creation]\label{q:11.2}
+Explain two ways in which a bear spread can be created.
+\end{qenv}
+\begin{solution}
+A bear spread can be created using:
+\begin{itemize}
+  \item Two \emph{call options}: short the lower strike, buy the higher strike.
+  \item Two \emph{put options}: short the lower strike, buy the higher strike.
+\end{itemize}
+Both versions have the same maturity and yield similar profit structures.
+\end{solution}
+
+% -------------------------------
+% Problem 11.3
+\begin{qenv}[Butterfly timing]\label{q:11.3}
+When is it appropriate for an investor to purchase a butterfly spread?
+\end{qenv}
+\begin{solution}
+A butterfly spread should be purchased when the investor expects the stock price to remain close to the middle strike \(K_2\) at maturity.  
+It profits from low volatility near the central strike.
+\end{solution}
+
+% -------------------------------
+% Problem 11.4
+\begin{qenv}[Butterfly construction]\label{q:11.4}
+Call options on a stock are available with strike prices of \$15, \$17.5, and \$20 and expiration in three months. Their prices are \$4, \$2, and \$1.5, respectively.  
+Explain how to create a butterfly spread and show how profit varies with the stock price.
+\end{qenv}
+\begin{solution}
+Buy one call at \$15, buy one at \$20, and sell two calls at \$17.5.  
+Initial outlay \(= 4 + 1.5 - 2 \times 2 = 1.5\).  
+Profits:
+\[
+\begin{array}{c|c}
+S_T & \text{Profit} \\ \hline
+S_T < 15 & -1.5 \\
+15 < S_T < 17.5 & 0.5(S_T - 15) - 1.5 \\
+17.5 < S_T < 20 & 0.5(20 - S_T) - 1.5 \\
+S_T > 20 & -1.5
+\end{array}
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 11.5
+\begin{qenv}[Reverse calendar spread]\label{q:11.5}
+What trading strategy creates a reverse calendar spread?
+\end{qenv}
+\begin{solution}
+Buy a short-maturity option and sell a long-maturity option with the same strike price.  
+This position profits from declining volatility or faster time decay in the near-term option.
+\end{solution}
+
+% -------------------------------
+% Problem 11.6
+\begin{qenv}[Strangle vs straddle]\label{q:11.6}
+What is the difference between a strangle and a straddle?
+\end{qenv}
+\begin{solution}
+Both combine a long call and a long put.  
+A straddle uses the \emph{same} strike price, whereas a strangle uses \emph{different} strikes (same expiry).  
+Strangles are cheaper but require larger price moves to profit.
+\end{solution}
+
+% -------------------------------
+% Problem 11.7
+\begin{qenv}[Strangle example]\label{q:11.7}
+A call with strike \$50 costs \$2 and a put with strike \$45 costs \$3.  
+Explain how to create a strangle and show the profit pattern.
+\end{qenv}
+\begin{solution}
+Buy both options.  
+\[
+\begin{array}{c|c}
+S_T & \text{Profit} \\ \hline
+S_T < 45 & (45 - S_T) - 5 \\
+45 < S_T < 50 & -5 \\
+S_T > 50 & (S_T - 50) - 5
+\end{array}
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 11.8
+\begin{qenv}[Put–call parity for bull spreads]\label{q:11.8}
+Use put–call parity to relate the initial investments for bull spreads created with calls and with puts.
+\end{qenv}
+\begin{solution}
+From parity:
+\[
+S_0 + p_i = c_i + K_i e^{-rT}
+\]
+Subtracting for \(i=1,2\):
+\[
+p_1 - p_2 = (c_1 - c_2) - (K_2 - K_1)e^{-rT}
+\]
+Hence the put-based spread requires an initial outlay smaller by \((K_2 - K_1)e^{-rT}\).  
+\end{solution}
+
+% -------------------------------
+% Problem 11.9
+\begin{qenv}[Aggressive bear spread]\label{q:11.9}
+Explain how an aggressive bear spread can be created using puts.
+\end{qenv}
+\begin{solution}
+Use two out-of-the-money puts (both low strikes).  
+The spread costs very little and pays \(K_2 - K_1\) if both finish in-the-money, otherwise zero — high-risk, high-leverage payoff.
+\end{solution}
+
+% -------------------------------
+% Problem 11.10
+\begin{qenv}[Bull and bear spreads with puts]\label{q:11.10}
+Put options with strikes \$30 and \$35 cost \$4 and \$7, respectively.  
+Construct bull and bear spreads and show profit/payoff.
+\end{qenv}
+\begin{solution}
+\textbf{Bull spread:} Buy \$30 put, sell \$35 put (inflow \$3).  
+\[
+\begin{array}{c|cc}
+S_T & \text{Payoff} & \text{Profit} \\ \hline
+S_T \ge 35 & 0 & +3 \\
+30 < S_T < 35 & 35 - S_T & 32 - S_T \\
+S_T < 30 & 5 & +2
+\end{array}
+\]
+
+\textbf{Bear spread:} Opposite trades (outflow \$3).  
+\[
+\begin{array}{c|cc}
+S_T & \text{Payoff} & \text{Profit} \\ \hline
+S_T \ge 35 & 0 & -3 \\
+30 < S_T < 35 & 35 - S_T & 32 - S_T \\
+S_T < 30 & 5 & +2
+\end{array}
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 11.11
+\begin{qenv}[Butterfly cost equality]\label{q:11.11}
+Show that the cost of a butterfly spread using European puts equals that using European calls.
+\end{qenv}
+\begin{solution}
+From parity:
+\[
+c_i + K_i e^{-rT} = p_i + S_0
+\]
+Combine for \(i=1,2,3\) and simplify:
+\[
+c_1 - 2c_2 + c_3 = p_1 - 2p_2 + p_3
+\]
+Hence the cost is identical.
+\end{solution}
+
+% -------------------------------
+% Problem 11.12
+\begin{qenv}[Straddle example]\label{q:11.12}
+A call and put each with strike \$60 cost \$6 and \$4. Construct a straddle and determine when it incurs a loss.
+\end{qenv}
+\begin{solution}
+Cost = \$10.  
+\[
+\begin{array}{c|cc}
+S_T & \text{Payoff} & \text{Profit} \\ \hline
+S_T > 60 & S_T - 60 & S_T - 70 \\
+S_T \le 60 & 60 - S_T & 50 - S_T
+\end{array}
+\]
+Loss between \$50–\$70.
+\end{solution}
+
+% -------------------------------
+% Problem 11.13
+\begin{qenv}[Bull spread payoff table]\label{q:11.13}
+Construct a table showing the payoff from a bull spread using puts with strikes \(K_1<K_2\).
+\end{qenv}
+\begin{solution}
+\[
+\begin{array}{c|ccc}
+S_T & \text{Long Put } K_1 & \text{Short Put } K_2 & \text{Total Payoff} \\ \hline
+S_T \ge K_2 & 0 & 0 & 0 \\
+K_1 < S_T < K_2 & 0 & K_2 - S_T & K_2 - S_T \\
+S_T \le K_1 & K_1 - S_T & K_2 - S_T & K_2 - K_1
+\end{array}
+\]
+\end{solution}
+
+% -------------------------------
+% Problem 11.14
+\begin{qenv}[Strategies for large moves]\label{q:11.14}
+An investor expects a large stock price jump but is unsure of the direction. Identify six strategies and explain differences.
+\end{qenv}
+\begin{solution}
+Possible strategies:
+Strangle, Straddle, Strip, Strap, Reverse calendar, Reverse butterfly.  
+All profit from volatility.  
+Strangles cheaper but need bigger move; strips favour downside; straps favour upside; reverse spreads have capped gains.
+\end{solution}
+
+% -------------------------------
+% Problem 11.15
+\begin{qenv}[Forward from options]\label{q:11.15}
+How can a forward contract on a stock be created from options?
+\end{qenv}
+\begin{solution}
+Buy a European call and sell a European put with same strike \(K\) and expiry \(T\).  
+Payoff \(= S_T - K\), identical to a long forward.
+\end{solution}
+
+% -------------------------------
+% Problem 11.16
+\begin{qenv}[Box spread meaning]\label{q:11.16}
+Explain the statement: “A box spread comprises four options. Two form a long forward, two form a short forward.”
+\end{qenv}
+\begin{solution}
+A box spread = bull spread (calls) + bear spread (puts).  
+Components:
+\begin{itemize}
+  \item Long call \(K_1\), short call \(K_2\) → long forward at \(K_1\)
+  \item Long put \(K_2\), short put \(K_1\) → short forward at \(K_2\)
+\end{itemize}
+Net payoff \(=K_2 - K_1\).
+\end{solution}
+
+% -------------------------------
+% Problem 11.17
+\begin{qenv}[Strangle with higher put strike]\label{q:11.17}
+What is the result if the put strike is higher than the call strike in a strangle?
+\end{qenv}
+\begin{solution}
+The payoff pattern is similar to a standard strangle but with higher initial cost and payoff.  
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{img/q11-1.png}
+  \caption{Profit pattern when the put strike exceeds the call strike (Figure S11.1).}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 11.18
+\begin{qenv}[FX butterfly comparison]\label{q:11.18}
+A one-year butterfly spread is set up using calls on AUD/USD (\(S_0=0.64\), strikes 0.60, 0.65, 0.70).  
+US and AUS rates 5\% and 4\%, volatility 15\%.  
+Show that call and put butterflies have identical cost.
+\end{qenv}
+\begin{solution}
+Using DerivaGem:  
+Calls = 0.0618, 0.0352, 0.0181 → cost \(=0.0095\).  
+Puts = 0.0176, 0.0386, 0.0690 → cost \(=0.0094\).  
+Identical within rounding.
+\end{solution}
+
+% -------------------------------
+% Problem 11.19
+\begin{qenv}[Principal-protected note]\label{q:11.19}
+An index yields 1\%, volatility 20\%, \(r=4\%\).  
+How long must a principal-protected note last to be profitable to the bank?
+\end{qenv}
+\begin{solution}
+Using DerivaGem:
+\[
+\begin{array}{c|cc}
+T & \text{Funds Available} & \text{Option Value} \\ \hline
+1 & 3.92 & 9.32 \\
+2 & 7.69 & 13.79 \\
+5 & 18.13 & 23.40 \\
+10 & 32.97 & 33.34 \\
+11 & 35.60 & 34.91
+\end{array}
+\]
+Break-even \(T=10.35\) years.
+\end{solution}
+
+% -------------------------------
+% Problem 11.20
+\begin{qenv}[Butterfly from puts]\label{q:11.20}
+Puts with strikes \$55, \$60, \$65 cost \$3, \$5, \$8.  
+Create a butterfly and identify loss range.
+\end{qenv}
+\begin{solution}
+Buy \$55 and \$65 puts, sell two \$60 puts. Cost =\$1.  
+\[
+\begin{array}{c|cc}
+S_T & \text{Payoff} & \text{Profit} \\ \hline
+S_T\ge65 & 0 & -1 \\
+60<S_T<65 & 65-S_T & 64-S_T \\
+55<S_T<60 & 55-S_T & 56-S_T \\
+S_T\le55 & 0 & -1
+\end{array}
+\]
+Loss when \(S_T>64\) or \(S_T<56\).
+\end{solution}
+
+% -------------------------------
+% Problem 11.21
+\begin{qenv}[Diagonal spread]\label{q:11.21}
+A diagonal spread is created by buying a call (\(K_2,T_2\)) and selling another (\(K_1,T_1<T_2\)).  
+Sketch the profit for (a) \(K_2>K_1\), (b) \(K_2<K_1\).
+\end{qenv}
+\begin{solution}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{img/q11-2.png}
+  \caption{Profit patterns for diagonal spreads (Figures S11.2–S11.4).}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 11.22
+\begin{qenv}[Covered call variations]\label{q:11.22}
+Draw a diagram showing the variation of an investor’s profit and loss with the terminal stock price for a portfolio consisting of  
+(a) one share and a short position in one call option,  
+(b) two shares and a short position in one call option,  
+(c) one share and a short position in two call options, and  
+(d) one share and a short position in four call options.  
+
+In each case, assume that the call option has an exercise price equal to the current stock price.
+\end{qenv}
+
+\begin{solution}
+The variation of an investor’s profit/loss with the terminal stock price for each of the four strategies is shown below.  
+In each case, the dotted line shows the individual components (share and call) and the solid line shows the total net profit.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{img/q11-5.png}
+  \caption{Profit diagrams for covered-call variations. In (a)–(d):  
+  (a) 1 share + short 1 call,  
+  (b) 2 shares + short 1 call,  
+  (c) 1 share + short 2 calls,  
+  (d) 1 share + short 4 calls. (Figure S11.5)}
+  \label{fig:11.22}
+\end{figure}
+\end{solution}
+
+
+% -------------------------------
+% Problem 11.23
+\begin{qenv}[Option strategy comparisons]\label{q:11.23}
+A non-dividend-paying stock is priced at \$32. The volatility is 30\%, the risk-free rate is 5\% per annum, and time to maturity is three months.  
+Use DerivaGem to calculate and tabulate the profits (ignoring discounting) for:
+(a) a bull spread (calls 25–30),  
+(b) a bear spread (puts 25–30),  
+(c) a butterfly (calls 25–30–35),  
+(d) a butterfly (puts 25–30–35),  
+(e) a straddle (30), and  
+(f) a strangle (25–35).
+\end{qenv}
+
+\begin{solution}
+The resulting profit tables (per share) are as follows.
+
+\textbf{(a) Bull spread (calls 25–30):} cost = \$3.72
+\[
+\begin{array}{c|c}
+S_T & \text{Profit} \\\hline
+S_T \le 25 & -3.72 \\
+25 < S_T < 30 & S_T - 28.72 \\
+S_T \ge 30 & +1.28
+\end{array}
+\]
+
+\textbf{(b) Bear spread (puts 25–30):} cost = \$1.16
+\[
+\begin{array}{c|c}
+S_T & \text{Profit} \\\hline
+S_T \le 25 & +3.84 \\
+25 < S_T < 30 & 28.84 - S_T \\
+S_T \ge 30 & -1.16
+\end{array}
+\]
+
+\textbf{(c) Butterfly (calls 25–30–35):} cost = \$1.00
+\[
+\begin{array}{c|c}
+S_T & \text{Profit} \\\hline
+S_T \le 25 & -1.00 \\
+25 < S_T < 30 & S_T - 26.00 \\
+30 < S_T < 35 & 34.00 - S_T \\
+S_T \ge 35 & -1.00
+\end{array}
+\]
+
+\textbf{(d) Butterfly (puts 25–30–35):} identical payoff and cost to (c).
+
+\textbf{(e) Straddle (30):} cost = \$5.62
+\[
+\begin{array}{c|c}
+S_T & \text{Profit} \\\hline
+S_T \le 30 & 30 - S_T - 5.62 \\
+S_T > 30 & S_T - 30 - 5.62
+\end{array}
+\]
+Loss occurs when \(24.38 < S_T < 35.62\).
+
+\textbf{(f) Strangle (25–35):} cost = \$2.13
+\[
+\begin{array}{c|c}
+S_T & \text{Profit} \\\hline
+S_T \le 25 & 25 - S_T - 2.13 \\
+25 < S_T < 35 & -2.13 \\
+S_T \ge 35 & S_T - 35 - 2.13
+\end{array}
+\]
+Loss occurs between \(27.13 < S_T < 32.87\).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{img/q11-5.png}
+  \caption{Profit diagrams for option strategies (Figure S11.5).}
+  \label{fig:11.23}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 11.24
+\begin{qenv}[Long strangle + short straddle]\label{q:11.24}
+What position is created from a long strangle and a short straddle when both have the same maturity?  
+(The straddle strike is midway between the two strangle strikes.)
+\end{qenv}
+
+\begin{solution}
+A \textbf{butterfly spread} (plus a small cash position) is created.  
+This combination yields profits when the price remains near the centre strike and losses when it moves far away.
+\end{solution}
+
+% -------------------------------
+% Problem 11.25
+\begin{qenv}[Range forward]\label{q:11.25}
+A call is bought with strike \(K_1\) and a put is sold with strike \(K_2 > K_1\), both with the same maturity.  
+What position does this create? What if \(K_1 = K_2\)?
+\end{qenv}
+
+\begin{solution}
+The position is a \textbf{range forward}, commonly used in currency hedging (see Chapter 16).  
+It fixes the effective forward rate within the band \([K_1, K_2]\).  
+If \(K_1 = K_2\), the position becomes a standard long forward contract.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{img/q11-6.png}
+  \caption{Payoff for a range forward (Figure S11.6).}
+  \label{fig:11.25}
+\end{figure}
+\end{solution}
+
+% -------------------------------
+% Problem 11.26
+\begin{qenv}[PPN with bull spread]\label{q:11.26}
+A five-year principal-protected note (PPN) is created by investing part of \$100 in a zero-coupon bond and the remainder in a bull spread on a non-dividend-paying stock.  
+The risk-free rate is 4\%, volatility is 25\%, and the lower strike is at-the-money.  
+What is the maximum ratio of higher to lower strike that allows the bank to break even?
+\end{qenv}
+
+\begin{solution}
+Funds available for the option component:
+\[
+100 - 100e^{-0.04\times5} = 18.127.
+\]
+Value of at-the-money call: 30.313.  
+Required value of short call \(\ge 12.186.\)  
+From DerivaGem:
+\[
+\begin{array}{c|c}
+K_2/K_1 & \text{Call value} \\\hline
+1.25 & 21.12 \\
+1.50 & 14.71 \\
+1.65 & 11.86 \\
+1.75 & 10.29
+\end{array}
+\]
+Interpolating, \(K_2/K_1 \approx 1.63.\)
+Hence the \textbf{maximum ratio is approximately 1.63}.
+\end{solution}
+
+
+
+
+\chapter{Key Formulas}
+\label{app:formulas}
+
+% You can either list formulas you define throughout chapters,
+% or collect them all here. The next line prints an index built
+% from all \begin{formula} ... \end{formula} used in the book.
+\listofformulas
+
+
+\end{document}
